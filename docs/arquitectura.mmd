@@ -1,0 +1,35 @@
+---
+config:
+  theme: neutral
+  flowchart:
+    curve: basis
+---
+flowchart LR
+    subgraph CLIENTE["Cliente · navegador"]
+        S["Sitio público<br/>/"]
+        J["App del jurado<br/>/jurado/ · PIN"]
+        C["Panel del comité<br/>/comite/ · JWT"]
+        W["Swagger UI / Postman<br/>/docs"]
+    end
+
+    subgraph DOCKER["docker-compose"]
+        subgraph APP["Contenedor app"]
+            API["Node 22 + Express<br/>API REST /api · CRUD"]
+            EST["Archivos estáticos<br/>3 apps React compiladas"]
+        end
+        subgraph DB["Contenedor db"]
+            LOG["PostgreSQL 17<br/>22 tablas · 13 funciones<br/>4 procedimientos<br/>4 vistas · 6 triggers"]
+        end
+        VF[("Volumen fotos<br/>/datos/fotos")]
+        VP[("Volumen pgdata<br/>/var/lib/postgresql/data")]
+        INIT["./sql/01…06<br/>scripts de inicialización"]
+    end
+
+    S -- "HTTP :8080" --> APP
+    J -- "HTTP :8080" --> APP
+    C -- "HTTP :8080" --> APP
+    W -- "HTTP :8080" --> APP
+    API -- "SQL · red interna<br/>host db:5432" --> DB
+    APP --- VF
+    DB --- VP
+    INIT -. "primer arranque" .-> DB

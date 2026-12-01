@@ -163,7 +163,7 @@ export default function Evaluadores() {
       {pestana === 'lista' && <div className="panel" id="lista-evaluadores">
         <h2>Lista</h2>
         <p>Escribe los NRC que dicta cada profesor (separados por coma): la asignación automática nunca le dará proyectos de esos NRC. Las asignaturas solo se usan como respaldo para proyectos sin NRC. El cupo es el máximo de mesas que puede evaluar cada uno (vacío = sin límite) y el mínimo, las que el reparto le da primero.</p>
-        <p>Los proyectos de laboratorio los evalúa su asistente: Handel → Mecánica, Carlos → Calor y Ondas y Roberto → Electricidad. Márcalo en «Asistente de laboratorio»; el asistente no recibe mesas del coliseo. Un profesor del coliseo puede <b>apoyar</b> un laboratorio con hasta N proyectos (así el asistente tiene menos).</p>
+        <p>Los proyectos de laboratorio los evalúa el asistente de cada laboratorio. Márcalo en «Asistente de laboratorio»; el asistente no recibe mesas del coliseo. Un profesor del coliseo puede <b>apoyar</b> un laboratorio con hasta N proyectos (así el asistente tiene menos).</p>
         {lista === null && !errorCarga && <p className="sub-n">Cargando…</p>}
         {lista?.length === 0 && <div className="vacio-c">Aún no hay evaluadores. Agrégalos en el panel «Agregar».</div>}
         {lista?.length > 0 && <div className="fila" style={{ gap: 10, marginBottom: 12, alignItems: 'flex-end' }}>

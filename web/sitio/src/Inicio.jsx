@@ -222,7 +222,7 @@ export default function Inicio() {
     <footer><div className="wrap">
       <img src="/assets/logo-geifa-claro.webp" alt="GEIFA" />
       <p>Departamento de Física y Geociencias · División de Ciencias Básicas · Universidad del Norte</p>
-      <div className="dir"><a href="mailto:geifa@uninorte.edu.co">geifa@uninorte.edu.co</a><br /><a href="mailto:alvarogonzalez@uninorte.edu.co">alvarogonzalez@uninorte.edu.co</a></div>
+      <div className="dir"><a href="mailto:contacto@geoexpo.local">contacto@geoexpo.local</a></div>
     </div></footer>
   </>)
 }
