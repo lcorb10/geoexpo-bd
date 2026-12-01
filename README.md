@@ -116,6 +116,9 @@ geoexpo-bd/
     ├── arquitectura.png
     ├── diccionario_datos.md
     ├── guion_demo.md         # pasos de la demostración en vivo
+    ├── Guion_Sustentacion_GeoExpo_BD.pdf   # qué dice cada persona (Persona 1 a 6) y qué se muestra
+    ├── Presentacion_GeoExpo_BD.pptx        # diapositivas editables (y su PDF); notas del orador por diapositiva
+    ├── presentacion/         # generador de las diapositivas y sus capturas
     ├── Documento_GeoExpo_BD.docx   # documento de máximo 5 páginas (y su PDF)
     └── generar_*.py          # scripts que generan diccionario, ER y documento
 ```

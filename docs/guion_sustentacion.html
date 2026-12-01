@@ -34,14 +34,14 @@
 <p class="sub">GeoExpo BD · Proyecto Final de Bases de Datos · Universidad del Norte · 18 minutos más 2 de margen</p>
 
 <table>
-  <thead><tr><th>Momento</th><th>Quién</th><th>Tiempo</th><th>Apoyo en pantalla</th></tr></thead>
+  <thead><tr><th>Momento</th><th>Quién</th><th>Tiempo</th><th>Diapositivas</th></tr></thead>
   <tbody>
-    <tr><td>1. Problema y alcance</td><td>Persona 1</td><td>2 min</td><td>Sitio público</td></tr>
-    <tr><td>2. Modelo de datos</td><td>Persona 2</td><td>3 min</td><td>Diagrama ER</td></tr>
-    <tr><td>3. Arquitectura y contenedores</td><td>Persona 3</td><td>3 min</td><td>Diagrama de arquitectura y terminal</td></tr>
-    <tr><td>4. Funciones, procedimientos, vistas y triggers</td><td>Persona 4</td><td>4 min</td><td>DBeaver o psql</td></tr>
-    <tr><td>5. Demo en vivo de la API</td><td>Persona 5 habla, Persona 6 maneja el teclado</td><td>4 min</td><td>Swagger, app del jurado, DBeaver y panel</td></tr>
-    <tr><td>6. Conclusiones y lecciones</td><td>Persona 6</td><td>2 min</td><td>Diapositiva de cierre</td></tr>
+    <tr><td>1. Problema y alcance</td><td>Persona 1</td><td>2 min</td><td>1 a 3</td></tr>
+    <tr><td>2. Modelo de datos</td><td>Persona 2</td><td>3 min</td><td>4 y 5</td></tr>
+    <tr><td>3. Arquitectura y contenedores</td><td>Persona 3</td><td>3 min</td><td>6 y 7</td></tr>
+    <tr><td>4. Funciones, procedimientos, vistas y triggers</td><td>Persona 4</td><td>4 min</td><td>8 y 9, luego DBeaver</td></tr>
+    <tr><td>5. Demo en vivo de la API</td><td>Persona 5 habla, Persona 6 maneja el teclado</td><td>4 min</td><td>10, luego la app en vivo</td></tr>
+    <tr><td>6. Conclusiones y lecciones</td><td>Persona 6</td><td>2 min</td><td>11 y 12</td></tr>
   </tbody>
 </table>
 
@@ -57,8 +57,8 @@
 </div>
 
 <h2>Momento 1 · Problema y alcance</h2>
-<p class="meta">Persona 1 · 2 minutos</p>
-<div class="accion"><b>En pantalla</b> el sitio público de GeoExpo.</div>
+<p class="meta">Persona 1 · 2 minutos · diapositivas 1 a 3</p>
+<div class="accion"><b>En pantalla</b> diapositiva 1 al saludar, la 2 con los tres problemas y la 3 con la plataforma.</div>
 <div class="dice">
   <span class="quien">Persona 1 dice</span>
   <p>Buenas tardes. Nuestro proyecto se llama GeoExpo BD y nace de un problema real. GeoExpo es la feria de proyectos de física y geología de la universidad. En la última edición expusieron más de ciento cincuenta grupos en el coliseo y en tres laboratorios, y unos veinte profesores tenían que calificarlos.</p>
@@ -69,8 +69,8 @@
 </div>
 
 <h2>Momento 2 · Modelo de datos</h2>
-<p class="meta">Persona 2 · 3 minutos</p>
-<div class="accion"><b>En pantalla</b> <code>docs/diagrama_er.png</code>. Señalar proyectos, evaluadores, asignaciones, evaluaciones y notas.</div>
+<p class="meta">Persona 2 · 3 minutos · diapositivas 4 y 5</p>
+<div class="accion"><b>En pantalla</b> diapositiva 4 con el ER, señalando proyectos, evaluadores, asignaciones, evaluaciones y notas. Pasar a la 5 al hablar de la normalización.</div>
 <div class="dice">
   <span class="quien">Persona 2 dice</span>
   <p>Este es el diagrama entidad relación. Tiene veintidós tablas y está en tercera forma normal. En el centro está proyectos, a la izquierda están los evaluadores con sus cursos y asignaturas, y a la derecha está todo lo de la evaluación, que son asignaciones, evaluaciones, notas y la rúbrica con sus criterios y niveles.</p>
@@ -82,8 +82,8 @@
 </div>
 
 <h2>Momento 3 · Arquitectura y contenedores</h2>
-<p class="meta">Persona 3 · 3 minutos</p>
-<div class="accion"><b>En pantalla</b> <code>docs/arquitectura.png</code>, después <code>docker-compose.yml</code> y una terminal con <code>docker compose ps</code>.</div>
+<p class="meta">Persona 3 · 3 minutos · diapositivas 6 y 7</p>
+<div class="accion"><b>En pantalla</b> diapositiva 6 con la arquitectura y la 7 al hablar de volúmenes y Render. Si sobra tiempo, mostrar <code>docker-compose.yml</code>.</div>
 <div class="dice">
   <span class="quien">Persona 3 dice</span>
   <p>La arquitectura sigue la que pide el enunciado. Hay dos contenedores orquestados con docker compose y unidos por una red interna de Docker.</p>
@@ -96,8 +96,8 @@
 </div>
 
 <h2>Momento 4 · Funciones, procedimientos, vistas y triggers</h2>
-<p class="meta">Persona 4 · 4 minutos</p>
-<div class="accion"><b>En pantalla</b> DBeaver o psql. Mostrar en este orden
+<p class="meta">Persona 4 · 4 minutos · diapositivas 8 y 9</p>
+<div class="accion"><b>En pantalla</b> diapositiva 8 con los cuatro números y la 9 con el reparto que falla. Después DBeaver o psql, en este orden
   <ol>
     <li>La función <code>enviar_evaluacion</code> en la carpeta Functions.</li>
     <li><code>select * from ranking_general limit 5;</code></li>
@@ -117,7 +117,8 @@
 </div>
 
 <h2 class="salto">Momento 5 · Demo en vivo de la API</h2>
-<p class="meta">Persona 5 habla · Persona 6 maneja el teclado · 4 minutos</p>
+<p class="meta">Persona 5 habla · Persona 6 maneja el teclado · 4 minutos · diapositiva 10</p>
+<div class="accion"><b>En pantalla</b> diapositiva 10 un momento para anunciar los pasos, y luego Swagger en vivo.</div>
 <div class="dice">
   <span class="quien">Persona 5 dice</span>
   <p>Esta es la API documentada con Swagger. Todo lo que hace la página pasa por aquí. Primero iniciamos sesión como el comité y copiamos el token que nos devuelve.</p>
@@ -150,7 +151,7 @@
 <div class="accion"><b>Si algo falla en vivo</b> correr <code>node herramientas/ensayo-demo.mjs https://geoexpo-bd.onrender.com</code> en la terminal. Hace todos los pasos y muestra OK en cada uno.</div>
 
 <h2>Momento 6 · Conclusiones y lecciones aprendidas</h2>
-<p class="meta">Persona 6 · 2 minutos</p>
+<p class="meta">Persona 6 · 2 minutos · diapositivas 11 y 12</p>
 <div class="dice">
   <span class="quien">Persona 6 dice</span>
   <p>Para cerrar queremos compartir tres lecciones.</p>
@@ -177,7 +178,7 @@
     <tr><td>¿Por qué no usaron NoSQL?</td><td>Persona 6</td><td>Era opcional y los datos son muy relacionales. La auditoría usa JSONB de PostgreSQL.</td></tr>
   </tbody>
 </table>
-<p class="pie">Credenciales de prueba. Comité admin@geoexpo.local con clave GeoExpo2026! · Jurado cualquier evaluador con PIN 1234.</p>
+<p class="pie">Si preguntan por seguridad, la diapositiva 13 es de respaldo. Credenciales de prueba. Comité admin@geoexpo.local con clave GeoExpo2026! · Jurado cualquier evaluador con PIN 1234.</p>
 
 </body>
 </html>

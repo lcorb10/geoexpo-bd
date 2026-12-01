@@ -26,13 +26,15 @@ Equipo, por apellido: Valerie Angulo, Sahory Blanco, Sebastián Corbacho, Juan D
 | 4. docker-compose | Listo: app + db, red interna, volúmenes `pgdata` y `fotos`; probada la persistencia |
 | 5. Las 3 apps contra la API | Listo, probado en Chrome sin errores de consola |
 | 6. Documento, diccionario, guion | Listo: `docs/Documento_GeoExpo_BD.docx` (5 páginas con portada), `docs/diccionario_datos.md`, `docs/guion_demo.md` |
-| 7. Publicar en la web | **Pendiente** (no se nos puede pasar) |
+| 7. Publicar en la web | Listo: geoexpo-bd.onrender.com |
+| 8. Diapositivas | Listo: 13 diapositivas en pptx y PDF |
 
 ## Pendiente
 - [ ] Nombre del docente y userid de cada integrante en la portada (si el profesor lo pide).
-- [ ] Diapositivas (las hace el grupo; el guion de la demo trae la estructura).
-- [ ] Ensayar la demo con `docs/guion_demo.md`.
-- [ ] **Publicar en la web** cuando el grupo lo apruebe.
+- [x] Diapositivas: docs/Presentacion_GeoExpo_BD.pptx (13, con notas del orador) y su PDF.
+- [x] Ensayo de la demo: herramientas/ensayo-demo.mjs, 8 pasos OK en local y en Render.
+- [ ] Repartir Persona 1 a 6 entre los integrantes y ensayar en voz alta con el guion en PDF.
+- [x] Publicado en https://geoexpo-bd.onrender.com
 
 ## Regenerar los documentos
 ```bash
