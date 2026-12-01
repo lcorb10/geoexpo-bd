@@ -1,0 +1,17 @@
+# Dependencias y builds
+node_modules/
+dist/
+publicar/
+salida/
+.vercel/
+__pycache__/
+
+# Secretos y datos sensibles (PIN de prueba / de ejemplo)
+.env
+.env.local
+
+*.mp4
+*.wav
+*.mov
+
+# Datos de la lista del profesor (nombres de estudiantes): no se suben

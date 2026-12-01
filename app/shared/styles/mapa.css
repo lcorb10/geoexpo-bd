@@ -1,0 +1,84 @@
+/* Plano del coliseo · tema día (crema y vino), igual en el sitio y en el comité */
+.mapa-marco{background:var(--blanco);border-radius:12px;padding:12px;overflow-x:auto;scrollbar-width:thin}
+.mc{display:block;width:100%;min-width:680px;height:auto;font-family:var(--f-texto)}
+/* Recinto estilo mapa de concierto */
+.mc-recinto{fill:var(--crema);stroke:var(--vino-m);stroke-width:2.5}
+.mc-punto{font:700 12px var(--f-texto);letter-spacing:.3em;text-transform:uppercase;fill:var(--vino-m)}
+.mc-cancha{fill:var(--blanco);stroke:rgba(122,26,44,.25);stroke-width:1.5}
+.mc-grada text{font:400 20px var(--f-grito);letter-spacing:.08em;text-transform:uppercase}
+.mc-grada-izq rect{fill:var(--vino)}
+.mc-grada-izq text{fill:var(--crema)}
+.mc-grada-der rect{fill:var(--dorado)}
+.mc-grada-der text{fill:var(--noche)}
+.mc-escenario rect{fill:var(--noche)}
+.mc-escenario circle{fill:var(--dorado)}
+.mc-escenario text{font:400 22px var(--f-grito);letter-spacing:.1em;text-transform:uppercase;fill:var(--crema)}
+.mc-entrada .hueco{fill:var(--blanco)}
+.mc-entrada line{stroke:var(--rojo);stroke-width:6;stroke-linecap:round}
+.mc-entra-punta{fill:var(--rojo)}
+.mc-entrada text{font:400 20px var(--f-grito);letter-spacing:.08em;text-transform:uppercase;fill:var(--rojo)}
+.mc-rosa circle{fill:var(--blanco);stroke:rgba(122,26,44,.3);stroke-width:1.5}
+.mc-rosa path{fill:var(--vino-m);opacity:.55}
+.mc-rosa path.n{fill:var(--rojo);opacity:1}
+.mc-rosa text{font:700 13px var(--f-texto);fill:var(--vino-m)}
+.mc-rosa text.n{fill:var(--rojo)}
+.mc-eje{stroke:var(--vino);stroke-width:3;stroke-linecap:round}
+.mc-zona{font:400 34px var(--f-grito);fill:var(--rojo);letter-spacing:.02em}
+.mc-rango{font:700 12px var(--f-texto);fill:var(--vino-m);letter-spacing:.06em}
+.mc-sep{stroke:rgba(122,26,44,.35);stroke-width:2;stroke-dasharray:6 6}
+.mc-zona-lat{fill:var(--vino)}
+.mc-mesa.lateral.ocupada rect{fill:var(--vino)}
+.mc-mesa.lateral.libre rect{stroke-width:2}
+.mc-mesa.sin-numero text{font-size:8px;letter-spacing:0;text-transform:uppercase}
+.mc-mesa.apagada rect{fill:transparent;stroke:rgba(122,26,44,.18);stroke-width:1}
+.mc-mesa.apagada text{fill:rgba(122,26,44,.3)}
+.mc-mesa.destino rect{fill:var(--rojo);stroke:var(--noche);stroke-width:2.5}
+.mc-mesa.destino text{fill:var(--blanco);font-size:15px}
+.mc-aqui .anillo{fill:none;stroke:var(--rojo);stroke-width:3;animation:mc-pulso 1.4s ease-in-out infinite}
+.mc-aqui path,.mc-aqui .globo{fill:var(--rojo)}
+.mc-aqui text{font:400 20px var(--f-grito);letter-spacing:.06em;text-transform:uppercase;fill:var(--blanco)}
+@keyframes mc-pulso{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.mc-aqui .anillo{animation:none}}
+.mc-afuera{font:400 16px var(--f-grito);letter-spacing:.08em;text-transform:uppercase;fill:var(--rojo)}
+.mc-flecha{stroke:rgba(122,26,44,.35);stroke-width:2}
+.mc-punta{fill:rgba(122,26,44,.45)}
+.mc-mesa rect{transition:fill .15s,stroke .15s}
+.mc-mesa text{font:700 13px var(--f-texto);font-variant-numeric:tabular-nums;pointer-events:none}
+.mc-mesa.ocupada rect{fill:var(--vino-m)}
+.mc-mesa.ocupada text{fill:var(--crema)}
+.mc-mesa.libre rect{fill:transparent;stroke:rgba(122,26,44,.45);stroke-width:1.5;stroke-dasharray:4 3}
+.mc-mesa.libre text{fill:rgba(122,26,44,.7)}
+.mc-mesa.resaltada rect{fill:var(--rojo);stroke:var(--rojo);stroke-dasharray:none}
+.mc-mesa.resaltada text{fill:var(--blanco)}
+.mc-mesa.sel rect{fill:var(--dorado);stroke:var(--noche);stroke-width:2.5;stroke-dasharray:none}
+.mc-mesa.sel text{fill:var(--noche)}
+.mc-mesa[role=button]{cursor:pointer}
+.mc-mesa[role=button]:hover rect{stroke:var(--rojo);stroke-width:2.5}
+.mc-mesa[role=button]:focus{outline:none}
+.mc-mesa[role=button]:focus-visible rect{stroke:var(--rojo);stroke-width:3.5;stroke-dasharray:none}
+.mapa-ley{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:13px;color:var(--vino-m)}
+.mapa-ley i{display:inline-block;width:18px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.mapa-ley .l-ocupada{background:var(--vino-m)}
+.mapa-ley .l-libre{border:1.5px dashed rgba(122,26,44,.55)}
+.mapa-ley .l-resaltada{background:var(--rojo)}
+.mapa-ley .l-sel{background:var(--dorado);box-shadow:inset 0 0 0 2px var(--noche)}
+/* Salas fuera del coliseo (laboratorios y pasillo) */
+.salas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.sala{background:var(--blanco);border-radius:12px;padding:16px 18px;border:2px solid transparent}
+.sala h3{font:400 22px/1 var(--f-grito);text-transform:uppercase;letter-spacing:.03em;color:var(--vino)}
+.sala small{display:block;margin-top:4px;font:700 11px var(--f-texto);letter-spacing:.12em;text-transform:uppercase;color:var(--rojo)}
+.sala ul{list-style:none;margin-top:10px;display:grid;gap:4px}
+.sala li{font-size:14px;color:var(--vino)}
+.sala li b{font-variant-numeric:tabular-nums;color:var(--rojo);margin-right:6px}
+.sala .vacia{font-size:14px;color:var(--vino-m);margin-top:10px}
+.sala.destino{border:2px dashed var(--rojo);cursor:pointer}
+.sala li.resaltada{background:var(--rojo);color:var(--blanco);border-radius:6px;padding:2px 6px}
+.sala li.resaltada b{color:var(--blanco)}
+/* Ubicaciones nuevas y modo «Editar plano» del comité */
+.mc-mesa.nueva rect{stroke-dasharray:none;stroke-width:2}
+.mc.editando{user-select:none;-webkit-user-select:none}
+.mc-ranura{fill:none;stroke:rgba(122,26,44,.4);stroke-width:1.5;stroke-dasharray:4 3}
+.mc-fantasma{fill:rgba(217,164,65,.25);stroke:var(--dorado);stroke-width:2.5;stroke-dasharray:6 3}
+.mc.editando .mc-mesa{cursor:grab;touch-action:none}
+.mc.editando .mc-mesa.arrastrando{cursor:grabbing}
+.mc.editando .mc-mesa.arrastrando rect{stroke:var(--dorado);stroke-width:3;filter:drop-shadow(0 3px 4px rgba(42,11,18,.35))}

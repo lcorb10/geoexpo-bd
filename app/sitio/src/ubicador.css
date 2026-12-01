@@ -1,0 +1,48 @@
+/* /mapa · buscador fijo arriba y plano a todo el ancho (tema día) */
+body.en-ub{overflow:visible}
+.ub{min-height:100dvh;background:var(--crema);color:var(--vino)}
+
+/* Cabecera fija con el buscador; los resultados caen encima del plano */
+.ub-cab{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:calc(10px + env(safe-area-inset-top,0px)) clamp(16px,3vw,32px) 12px;background:var(--noche);color:var(--crema);box-shadow:0 6px 20px rgba(42,10,18,.25)}
+.ub-logo{flex:none;display:block;width:50px;height:49px}
+.ub-logo img{width:100%;height:100%;object-fit:contain}
+.ub-tit{flex:none}
+.ub-tit h1{font-size:clamp(24px,3vw,34px);line-height:1;letter-spacing:.03em}
+.ub-tit p{font:700 11px var(--f-texto);letter-spacing:.14em;text-transform:uppercase;color:var(--dorado);margin-top:4px}
+.ub-buscar{position:relative;flex:1 1 320px;max-width:720px;margin-left:auto}
+.ub-buscar input{width:100%;min-height:52px;border-radius:999px;border:2px solid var(--dorado);background:var(--blanco);color:var(--vino);padding:0 22px;font:500 17px var(--f-texto)}
+.ub-buscar input:focus-visible{outline:3px solid var(--dorado);outline-offset:3px}
+
+.ub-res{position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--crema);color:var(--vino);border-radius:16px;padding:12px;box-shadow:0 18px 50px rgba(42,10,18,.35);max-height:min(60vh,520px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.ub-res ul{list-style:none;display:grid;gap:8px;margin-top:8px}
+.ub-res button{display:flex;gap:14px;align-items:center;width:100%;min-height:56px;text-align:left;background:var(--blanco);border:2px solid transparent;border-radius:12px;padding:8px 14px;color:var(--vino);font:inherit;cursor:pointer}
+.ub-res button:hover{border-color:rgba(122,26,44,.3)}
+.ub-res button.on{border-color:var(--dorado)}
+.ub-res button:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
+.ub-res .mesa{flex:none;min-width:48px;text-align:center;font-size:34px;color:var(--rojo)}
+.ub-res .mesa.sigla{font-size:20px}
+.ub-txt{display:grid;gap:2px;min-width:0}
+.ub-txt b{font:700 16px/1.25 var(--f-texto)}
+.ub-txt small{font-size:13px;color:var(--vino-m)}
+.ub-nota{font-size:14px;color:var(--vino-m);padding:0 4px}
+.ub-aviso{font-size:14px;background:var(--rojo);color:var(--blanco);padding:8px clamp(16px,3vw,32px)}
+
+/* Plano a todo el ancho */
+.ub-cuerpo{padding:16px clamp(16px,3vw,32px) calc(140px + env(safe-area-inset-bottom,0px))}
+.ub .salas-t{font-size:26px;margin-top:26px}
+.ub-sala-p{all:unset;cursor:pointer}
+.ub-sala-p:focus-visible{outline:3px solid var(--rojo);outline-offset:2px;border-radius:4px}
+
+/* Ficha flotante abajo, encima del plano */
+.ub .ub-ficha{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(640px,calc(100% - 24px));margin:0;box-shadow:inset 0 0 0 2px var(--dorado),0 16px 44px rgba(42,10,18,.35);max-height:42vh;overflow-y:auto}
+
+/* Celular: el plano se desliza de lado para que los números se lean */
+@media (max-width:760px){
+  .ub .mc{min-width:820px}
+  .ub-tit p{display:none}
+  .ub-buscar{flex-basis:100%;margin-left:0}
+  .ub .ub-ficha{padding:12px 14px;gap:12px}
+  .ub .ub-ficha .mesa{font-size:42px;min-width:48px}
+  .ub .ub-ficha h3{font-size:20px}
+  .ub .ub-ficha p{font-size:13px}
+}

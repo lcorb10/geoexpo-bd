@@ -1,0 +1,143 @@
+/* App del evaluador · modo noche, una mano, de pie frente al stand.
+   Áreas táctiles ≥ 44 px, texto ≥ 16 px, estados por forma (relleno / punteado / ámbar). */
+.ev{min-height:100dvh;background:var(--noche);color:var(--crema);max-width:560px;margin:0 auto;
+  padding:max(20px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 120px max(18px,env(safe-area-inset-left,0px))}
+.ev .etq{display:block;margin-top:18px}
+.ev h1.grito{font-size:clamp(44px,13vw,64px);line-height:.98;margin:16px 0 16px}
+.sutil{color:var(--crema-t);font-size:16px}
+.sutil.peq{font-size:14px;margin-top:4px}
+.enlace{background:none;border:0;color:var(--dorado);font:700 15px var(--f-texto);text-decoration:underline;text-underline-offset:3px;min-height:44px;min-width:44px;cursor:pointer;padding:0 4px}
+.error{margin-top:18px;color:#FFB4A8;font-weight:600}
+.aviso-demo{background:rgba(217,164,65,.14);border:1px dashed var(--dorado);padding:10px 14px;border-radius:10px;font-size:14px;margin:6px 0 14px}
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Fila superior común: sello o «volver» a la izquierda, contexto y acción a la derecha */
+.ev-barra{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;margin-bottom:6px}
+.ev-barra-der{display:flex;align-items:center;gap:10px;min-width:0}
+.ev-barra-der .sutil{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sello-logo.mini{padding:4px 8px;border-radius:8px}
+.sello-logo.mini img{height:40px}
+.volver-a{padding-left:0;text-decoration:none}
+.volver-a:hover{text-decoration:underline}
+
+/* Ingreso */
+.lista-nombres{display:grid;gap:10px;margin-top:18px}
+.nombre{min-height:60px;text-align:left;padding:0 20px;border-radius:14px;border:1px solid var(--linea-noche);background:rgba(252,229,211,.05);color:var(--crema);font:700 18px var(--f-texto);cursor:pointer;transition:transform .22s var(--e-rebote),border-color .15s}
+.nombre:hover,.nombre:focus-visible{transform:translateY(-2px);border-color:var(--dorado)}
+.pin{display:flex;gap:12px;justify-content:center;margin:26px 0}
+.pin i{width:18px;height:18px;border-radius:50%;border:2px solid var(--crema-t)}
+.pin i.lleno{background:var(--dorado);border-color:var(--dorado);animation:pop .25s var(--e-rebote)}
+@keyframes pop{from{transform:scale(.4)}to{transform:scale(1)}}
+.teclado{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:340px;margin:0 auto}
+.teclado button{min-height:68px;border-radius:18px;border:0;background:rgba(252,229,211,.08);color:var(--crema);font:400 32px var(--f-grito);cursor:pointer;transition:transform .18s var(--e-rebote),background-color .12s}
+.teclado button:active{transform:scale(.93);background:rgba(252,229,211,.16)}
+.teclado .ok{background:var(--dorado);color:var(--noche);font:800 17px var(--f-texto)}
+.teclado .ok:disabled{opacity:.4}
+
+/* Encabezado de recorrido / evaluación */
+.ev-top{padding-bottom:16px;border-bottom:1px solid var(--linea-noche);margin-bottom:16px}
+.progreso{display:flex;align-items:center;gap:12px;font:700 15px var(--f-texto)}
+.progreso i{flex:1;height:8px;border-radius:4px;background:rgba(252,229,211,.15);overflow:hidden}
+.progreso b{display:block;height:100%;background:var(--dorado);transform-origin:left;transition:transform .5s var(--e-salida)}
+.cola{margin-top:12px;width:100%;min-height:48px;padding:8px 14px;border-radius:12px;border:1px dashed var(--dorado);background:rgba(217,164,65,.12);color:var(--dorado);font:700 15px var(--f-texto);cursor:pointer}
+.cola:disabled{cursor:default;opacity:.85}
+
+.siguiente{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:2px solid var(--dorado);background:rgba(217,164,65,.08);color:var(--crema);cursor:pointer;margin-bottom:16px;transition:transform .22s var(--e-rebote)}
+.siguiente:hover{transform:translateY(-3px) scale(1.02)}
+.siguiente small{display:block;font:700 12px var(--f-texto);letter-spacing:.12em;text-transform:uppercase;color:var(--dorado)}
+.siguiente b{font-size:18px}
+.siguiente .ir{margin-left:auto;background:var(--dorado);color:var(--noche);font:800 15px var(--f-texto);padding:10px 16px;border-radius:999px}
+.mesa-g{font-size:46px;line-height:.85;color:var(--dorado);min-width:56px;text-align:center}
+
+.herr{display:flex;gap:10px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex:1 1 100%}
+.tabs button{flex:1;min-height:44px;border-radius:999px;border:1px solid var(--linea-noche);background:transparent;color:var(--crema-t);font:700 14px var(--f-texto);cursor:pointer}
+.tabs button.on{background:var(--crema);color:var(--noche);border-color:var(--crema)}
+.herr input{width:100%;min-height:44px;border-radius:999px;border:1px solid var(--linea-noche);background:rgba(252,229,211,.06);color:var(--crema);padding:0 16px;font:600 16px var(--f-texto)}
+.herr input::placeholder{color:var(--crema-t)}
+
+.zona h2{font:700 13px var(--f-texto);letter-spacing:.14em;text-transform:uppercase;color:var(--crema-t);margin:22px 0 8px}
+.zona h2 span{color:var(--dorado)}
+.item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:72px;padding:10px 12px;border-radius:14px;border:0;background:rgba(252,229,211,.05);color:var(--crema);margin-bottom:8px;cursor:pointer;transition:transform .2s var(--e-rebote),background-color .15s}
+.item:hover{transform:translateY(-2px);background:rgba(252,229,211,.09)}
+.item .txt{flex:1;min-width:0}
+.item b{display:block;font-size:17px;line-height:1.2}
+.item small{color:var(--crema-t);font-size:14px}
+.chip{flex:none;font:700 13px var(--f-texto);padding:6px 12px;border-radius:999px;white-space:nowrap}
+/* Estados con la paleta de la página: dorado = hecho (como la barra de progreso y la nota elegida).
+   Hecho: dorado relleno · Por enviar: dorado punteado · Pendiente: crema punteado */
+.chip.ok{background:var(--dorado);color:var(--noche)}
+.chip.pend{border:2px dashed var(--crema-t);color:var(--crema-t)}
+.chip.aviso{background:rgba(217,164,65,.12);color:var(--dorado);border:2px dashed var(--dorado)}
+.vacio-ev{margin-top:20px;padding:20px;border:1px dashed var(--linea-noche);border-radius:14px}
+
+/* Evaluación */
+.mesa-t{display:flex;align-items:center;gap:12px;margin-top:6px}
+.mesa-t .grito{font-size:64px;line-height:.8;color:var(--dorado)}
+.mesa-t small{font:700 12px var(--f-texto);letter-spacing:.12em;text-transform:uppercase;color:var(--crema-t)}
+.evaluacion h1.grito{font-size:clamp(34px,10vw,48px);margin-top:10px}
+/* Modalidad B: un criterio por pantalla, nota de 1 a 5 */
+.pasos{display:flex;gap:6px;margin:4px 0 6px}
+/* La barrita mide 8 px pero el área táctil es de 44 px */
+.paso{flex:1;height:44px;border:0;padding:0;background:none;cursor:pointer;position:relative;margin:-18px 0}
+.paso::before{content:"";position:absolute;left:0;right:0;top:18px;height:8px;border-radius:9px;background:var(--linea-noche)}
+.paso.hecho::before{background:var(--dorado)}
+.paso.actual::before{box-shadow:0 0 0 2px var(--noche),0 0 0 4px var(--crema)}
+.pasos{margin:22px 0 22px}
+.escala,.revision{display:grid;gap:8px;margin-top:14px}
+.crit-t{font:800 16px var(--f-texto);text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px}
+.nivel{display:flex;gap:14px;align-items:center;width:100%;min-height:64px;padding:10px 16px;text-align:left;border-radius:14px;border:1px solid var(--linea-noche);background:rgba(252,229,211,.05);color:var(--crema);font:500 15px/1.35 var(--f-texto);cursor:pointer;transition:transform .2s var(--e-rebote),background-color .15s}
+.nivel .n{font-size:30px;line-height:.85;width:26px;flex:none;text-align:center;color:var(--dorado)}
+.nivel.on{background:var(--dorado);border-color:var(--dorado);color:var(--noche);transform:scale(1.01)}
+.nivel.on .n{color:var(--noche)}
+.nivel:focus-visible,.paso:focus-visible,.fila-rev:focus-visible{outline:3px solid var(--crema);outline-offset:3px}
+.fila-rev{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:56px;padding:12px 16px;text-align:left;border-radius:14px;border:1px solid var(--linea-noche);background:transparent;color:var(--crema);font:700 16px var(--f-texto);cursor:pointer}
+.fila-rev .txt{display:grid;gap:3px;min-width:0}
+.fila-rev small{font:400 14px/1.35 var(--f-texto);color:var(--crema-t)}
+.fila-rev b{font-size:32px;line-height:.85;color:var(--dorado);flex:none}
+.fila-rev.falta{border-style:dashed;border-color:var(--crema-t)}
+.fila-rev.falta b{color:var(--crema-t)}
+.falta-aviso{margin-top:6px;color:var(--crema-t);font-size:15px}
+.destacar{display:flex;gap:14px;align-items:center;min-height:56px;padding:6px 16px;font-size:16px;cursor:pointer}
+.destacar input{position:absolute;opacity:0;pointer-events:none}
+.caja{width:28px;height:28px;border-radius:50%;border:2px solid var(--crema);flex:none;display:grid;place-items:center;color:transparent;font:900 15px var(--f-texto);transition:background-color .15s,transform .25s var(--e-rebote)}
+.destacar input:checked + .caja{background:var(--dorado);border-color:var(--dorado);color:var(--noche);transform:scale(1.08)}
+.destacar input:focus-visible + .caja{outline:3px solid var(--crema);outline-offset:3px}
+.destacar{border:1px dashed var(--linea-noche);border-radius:14px;margin-top:4px}
+.destacar{font-weight:700}
+.destacar small{display:block;margin-top:4px;color:var(--crema-t);font-size:13px;font-weight:400;line-height:1.4}
+.ev-pie{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(42,10,18,0),var(--noche) 30%);padding:24px max(18px,env(safe-area-inset-right,0px)) max(18px,env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+.ev-pie{display:flex;gap:14px;align-items:center;max-width:560px;margin:0 auto}
+.ev-pie .btn{flex:1;min-height:60px;padding:0 20px}
+.ev-pie .btn.linea{flex:none}
+.ev-pie .btn.linea.saltar{flex:1}
+.ev-pie .btn:disabled{opacity:.6}
+
+/* Listo */
+.listo-cuerpo{text-align:center;padding:48px 0 8px}
+.listo .check{width:96px;height:96px;margin:0 auto 18px;border-radius:50%;background:var(--dorado);color:var(--noche);display:grid;place-items:center;font:900 48px var(--f-texto);animation:pop .4s var(--e-rebote)}
+.listo p{margin-top:8px;font-size:18px}
+.listo .siguiente{margin-top:28px}
+.listo .fin{margin:28px 0;font:400 28px var(--f-voz);color:var(--dorado);text-align:center}
+
+.toast{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:50;background:var(--crema);color:var(--noche);padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);max-width:calc(100% - 32px)}
+.confirmar{position:fixed;inset:0;z-index:60;background:rgba(18,4,10,.75);display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+.confirmar > div{background:var(--vino);border-radius:18px;padding:26px;max-width:420px}
+.confirmar h2{font-size:38px;line-height:.9;margin-bottom:10px}
+.confirmar .acc{display:flex;gap:12px;align-items:center;margin-top:20px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.ev *{animation:none!important;transition:none!important}}
+.terminado{margin-top:24px;padding:28px 22px;border-radius:18px;background:rgba(217,164,65,.1);border:2px solid var(--dorado);text-align:center}
+.terminado .grito{display:block;font-size:40px;color:var(--dorado);margin-bottom:10px}
+.terminado p{color:var(--crema-t)}
+
+.foto-ev{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;margin:10px 0 8px;background:rgba(252,229,211,.06)}
+.mini-ev{width:52px;height:52px;object-fit:cover;border-radius:10px;flex:none}
+/* Sin señal: ámbar sobre noche, en el mismo idioma que «Por enviar» (no rompe el modo noche) */
+.sin-red{position:sticky;top:0;z-index:40;background:#3A1E0F;color:var(--dorado);border-bottom:1px dashed var(--dorado);font:700 14px var(--f-texto);text-align:center;padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top,0px))}
+.mesa-g.sigla{font-size:24px}
+.mesa-t .grito.sigla{font-size:36px}
+/* Cómo llegar: plano con la mesa marcada */
+.llegar{margin-top:14px}
+.llegar summary{cursor:pointer;font:700 13px var(--f-texto);letter-spacing:.1em;text-transform:uppercase;color:var(--dorado);padding:8px 0}
+.llegar .mapa-marco{margin-top:6px}
+.llegar-sala{margin-top:12px;color:var(--crema)}

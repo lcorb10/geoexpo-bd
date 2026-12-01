@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía de diseño · Geo-ExpoFísica 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--noche);color:var(--crema);font:400 var(--t-cuerpo)/1.6 var(--f-texto)}
+.wrap{max-width:var(--ancho);margin:0 auto;padding-inline:var(--gutter)}
+section{padding-block:72px;border-top:1px solid var(--linea-noche)}
+.dia{background:var(--crema);color:var(--vino);border:0}
+.etq{font:700 var(--t-etq) var(--f-texto);letter-spacing:.18em;text-transform:uppercase;color:var(--dorado)}
+.dia .etq{color:var(--rojo)}
+.grito{font-family:var(--f-grito);text-transform:uppercase;line-height:.86;font-weight:400}
+h2.sec{font:400 64px/.9 var(--f-grito);text-transform:uppercase;margin:10px 0 28px}
+.nota{font-size:var(--t-peque);color:var(--crema-t);max-width:46em}
+.dia .nota{color:var(--vino-m)}
+header{padding-block:56px 40px}
+header h1{font-size:var(--t-titular);margin:8px 0 24px}
+header h1 span{color:var(--dorado)}
+/* Paleta */
+.paleta{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.col{border-radius:var(--r-tarjeta);overflow:hidden;background:#fff;color:var(--noche)}
+.col .m{height:110px;display:flex;align-items:flex-end;padding:10px 12px;font:400 30px var(--f-grito)}
+.col .i{padding:10px 12px 14px;font-size:14px;line-height:1.4}
+.col .i b{display:block;font-size:15px}
+.col .i code{font:600 13px ui-monospace,monospace}
+/* Tipos */
+.tipos{display:grid;gap:26px}
+.tipo{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:baseline;padding-bottom:22px;border-bottom:1px solid var(--linea-noche)}
+.tipo small{font-size:13px;color:var(--crema-t)}
+/* Botones */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.caja{padding:34px;border-radius:var(--r-tarjeta);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.caja.n{background:linear-gradient(135deg,#3a0f1a,var(--noche))}
+.caja.d{background:var(--crema)}
+/* Estados */
+.chips{display:flex;gap:12px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 14px;border-radius:999px;font:700 14px var(--f-texto)}
+.chip.ok{background:var(--ok-fondo);color:var(--ok)}
+.chip.pend{color:var(--pend);box-shadow:inset 0 0 0 2px var(--pend);border-radius:999px;outline:2px dashed transparent}
+.chip.pend{box-shadow:none;border:2px dashed var(--pend)}
+.chip.aviso{background:var(--aviso-fondo);color:var(--aviso)}
+.chip i{width:9px;height:9px;border-radius:50%;background:currentColor}
+/* Reglas */
+.reglas{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.regla{padding:22px;border-radius:var(--r-tarjeta);background:#fff}
+.regla b{display:block;font:400 26px/1 var(--f-grito);text-transform:uppercase;margin-bottom:8px}
+.regla.si b{color:var(--ok)} .regla.no b{color:var(--rojo)}
+.regla p{font-size:15px;color:var(--vino)}
+@media (max-width:760px){.demo,.tipo{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <span class="etq">Sistema de diseño · v1 · 27 oct 2026</span>
+  <h1 class="grito">Afiche <span>nocturno</span></h1>
+  <p class="nota" style="font-size:18px">Portada inmersiva con Perrin (Sala oscura del CERN) + tipografía gigante de afiche (Paula Scher). Las secciones alternan noche y día. Tokens en <b>design-system/tokens.css</b>.</p>
+</header>
+
+<section><div class="wrap">
+  <span class="etq">Color</span><h2 class="sec">Paleta</h2>
+  <div class="paleta">
+    <div class="col"><div class="m" style="background:#2A0A12;color:#FCE5D3">Noche</div><div class="i"><b>--noche</b><code>#2A0A12</code><br>Fondo de secciones oscuras.</div></div>
+    <div class="col"><div class="m" style="background:#5C1222;color:#FCE5D3">Vino</div><div class="i"><b>--vino</b><code>#5C1222</code><br>Texto en día · bandas. 12:1 sobre crema.</div></div>
+    <div class="col"><div class="m" style="background:#7A1A2C;color:#fff">Vino medio</div><div class="i"><b>--vino-m</b><code>#7A1A2C</code><br>Botones y enlaces en día.</div></div>
+    <div class="col"><div class="m" style="background:#C8102E;color:#FCE5D3">Rojo</div><div class="i"><b>--rojo</b><code>#C8102E</code><br>Titulares ≥24 px sobre crema.</div></div>
+    <div class="col"><div class="m" style="background:#F0592A;color:#2A0A12">Naranja</div><div class="i"><b>--naranja</b><code>#F0592A</code><br>Solo display o decoración.</div></div>
+    <div class="col"><div class="m" style="background:#D9A441;color:#2A0A12">Dorado</div><div class="i"><b>--dorado</b><code>#D9A441</code><br>Acento en noche · botón principal.</div></div>
+    <div class="col"><div class="m" style="background:#FCE5D3;color:#5C1222">Crema</div><div class="i"><b>--crema</b><code>#FCE5D3</code><br>Fondo de secciones día.</div></div>
+    <div class="col"><div class="m" style="background:#fff;color:#5C1222;box-shadow:inset 0 0 0 1px #eee">Blanco</div><div class="i"><b>--blanco</b><code>#FFFFFF</code><br>Tarjetas sobre crema.</div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="etq">Tipografía</span><h2 class="sec">Tres voces</h2>
+  <div class="tipos">
+    <div class="tipo"><small>Anton · grito<br>titulares de afiche, MAYÚSCULAS</small><span class="grito" style="font-size:96px;color:var(--dorado)">Física</span></div>
+    <div class="tipo"><small>DM Serif Display · voz<br>subtítulos, citas, horas en cartelera</small><span style="font:400 44px/1.05 var(--f-voz)">años desde que Perrin <em style="color:var(--dorado)">vio moverse</em> los átomos.</span></div>
+    <div class="tipo"><small>Archivo · texto<br>párrafos, UI, formularios · ≥16 px en móvil</small><span style="font-size:18px">Cada profesor ve solo sus mesas, ordenadas por zona. Marca lo que observa, envía, y la plataforma calcula el resultado.</span></div>
+    <div class="tipo"><small>Etiqueta<br>Archivo 700 · 13 px · tracking .18em</small><span class="etq">Centenario del Nobel · 1926–2026</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="etq">Componentes</span><h2 class="sec">Botones</h2>
+  <p class="nota" style="margin-bottom:20px">Píldora limpia con insignia de átomo (rojo sobre crema). Al pasar: sube 5 px, crece 6 % con rebote <code>cubic-bezier(.34,1.56,.64,1)</code> en 220 ms y el átomo gira 120°. Al pulsar: se hunde. Con «reducir movimiento» no hay rebote.</p>
+  <div class="demo">
+    <div class="caja n">
+      <a class="btn con-atomo" href="#">Ver proyectos<span class="atomo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="1.8"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="2" fill="#C8102E"/></svg></span></a>
+      <a class="btn linea" href="#">Programa</a>
+      <a class="btn" href="#" style="min-height:46px;padding:0 22px;font-size:15px">Soy evaluador</a>
+    </div>
+    <div class="caja d dia">
+      <a class="btn con-atomo" href="#">Ver proyectos<span class="atomo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="1.8"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="2" fill="#C8102E"/></svg></span></a>
+      <a class="btn linea" href="#">Programa</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="dia"><div class="wrap">
+  <span class="etq">Plataforma de evaluación</span><h2 class="sec" style="color:var(--vino)">Estados</h2>
+  <p class="nota" style="margin-bottom:20px">El estado se lee por forma y texto, no solo por color: calificado = relleno, pendiente = borde punteado, provisional = fondo ámbar.</p>
+  <div class="chips"><span class="chip ok"><i></i>Calificado</span><span class="chip pend">Pendiente</span><span class="chip aviso"><i></i>Provisional · 1 de 2 evaluaciones</span></div>
+</div></section>
+
+<section class="dia" style="padding-top:0"><div class="wrap">
+  <span class="etq">Reglas de uso</span><h2 class="sec" style="color:var(--vino)">Sí y no</h2>
+  <div class="reglas">
+    <div class="regla si"><b>Sí</b><p>Retrato de Perrin siempre sobre crema (el PNG tiene huecos de transparencia en la cara).</p></div>
+    <div class="regla si"><b>Sí</b><p>Logo GeoExpo dentro de un sello crema cuando va sobre noche; GEIFA claro en el pie.</p></div>
+    <div class="regla si"><b>Sí</b><p>Mínimo 44 × 44 px para todo lo que se toca; texto ≥16 px en el celular.</p></div>
+    <div class="regla no"><b>No</b><p>Naranja o dorado como color de texto sobre crema (no alcanzan contraste).</p></div>
+    <div class="regla no"><b>No</b><p>Animación que se repite sin razón; el movimiento responde a una acción o cuenta algo (browniano).</p></div>
+    <div class="regla no"><b>No</b><p>Datos inventados: fecha, número de proyectos y ganadores solo cuando estén confirmados.</p></div>
+  </div>
+</div></section>
+</body>
+</html>

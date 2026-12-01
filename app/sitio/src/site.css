@@ -1,0 +1,239 @@
+/* Fusión · Afiche nocturno: portada inmersiva de la Sala oscura (CERN) + tipografía gigante del Afiche (Scher).
+   Ritmo: noche (vino) ↔ día (crema), como un afiche que se enciende. */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--noche);color:var(--crema);font:400 17px/1.6 var(--f-texto);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(24px,4vw)}
+.grito{font-family:var(--f-grito);text-transform:uppercase;line-height:.88;letter-spacing:.012em;font-weight:400}
+/* La portada conserva su apretado de afiche */
+.titulo .grito{letter-spacing:-.005em;line-height:.84}
+.dato{font-variant-numeric:tabular-nums}
+.etq{font:700 13px var(--f-texto);letter-spacing:.18em;text-transform:uppercase;color:var(--dorado)}
+/* Botones: píldora limpia (A) + insignia de átomo que gira (D). Al pasar: se elevan, crecen y rebotan */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:58px;padding:0 30px;border-radius:999px;
+  background:var(--dorado);color:var(--noche);border:0;
+  font:800 17px var(--f-texto);letter-spacing:.02em;text-decoration:none;
+  box-shadow:0 8px 20px -10px rgba(217,164,65,.5);transform:translateY(0) scale(1);
+  transition:transform .22s var(--e-rebote), box-shadow .22s var(--e-rebote), background-color .18s ease-out;
+  will-change:transform}
+.btn:hover{transform:translateY(-5px) scale(1.06);box-shadow:0 18px 34px -12px rgba(217,164,65,.75)}
+.btn:active{transform:translateY(2px) scale(.97);transition-duration:.08s}
+.btn.con-atomo{padding:0 8px 0 28px}
+.atomo{width:44px;height:44px;border-radius:50%;background:var(--crema);display:grid;place-items:center;flex:none;transition:transform .45s var(--e-rebote)}
+.atomo svg{width:26px;height:26px}
+.btn:hover .atomo{transform:rotate(120deg)}
+.btn.linea{background:transparent;color:var(--crema);box-shadow:inset 0 0 0 2px rgba(252,229,211,.6)}
+.btn.linea:hover{box-shadow:inset 0 0 0 2px var(--crema),0 16px 30px -14px rgba(252,229,211,.4)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--crema);outline-offset:5px}
+
+/* ── Riel lateral (CERN) ── */
+/* Toma el tono de la sección que tiene debajo: noche (crema/dorado) o día (crema/vino/rojo) */
+.riel{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:6px;padding:10px 4px;border-radius:999px;background:rgba(42,10,18,.82);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px rgba(252,229,211,.14);transition:background-color .3s,box-shadow .3s}
+.riel a{writing-mode:vertical-rl;transform:rotate(180deg);padding:8px 10px;font:700 11px var(--f-texto);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--crema-t);transition:color .2s}
+.riel a:hover{color:var(--crema)}
+.riel a.on{color:var(--dorado)}
+.riel.sobre-dia{background:rgba(252,229,211,.9);box-shadow:inset 0 0 0 1px rgba(92,18,34,.22)}
+.riel.sobre-dia a{color:var(--vino-m)}
+.riel.sobre-dia a:hover{color:var(--vino)}
+.riel.sobre-dia a.on{color:var(--rojo)}
+.riel.sobre-dia a:focus-visible{outline-color:var(--rojo)}
+
+/* ── Portada: noche + Perrin + afiche ── */
+.hero{position:relative;min-height:900px;overflow:hidden;background:var(--crema);display:flex;flex-direction:column}
+.hero .perrin{position:absolute;right:0;top:0;height:100%;width:60%;object-fit:cover;object-position:50% 14%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:
+  linear-gradient(180deg,rgba(42,10,18,.7) 0,rgba(42,10,18,0) 150px),
+  linear-gradient(90deg,var(--noche) 0%,rgba(42,10,18,.96) 40%,rgba(42,10,18,.5) 62%,rgba(42,10,18,.3) 82%,rgba(42,10,18,.8) 100%)}
+.hero > :not(.perrin):not(.cita){position:relative;z-index:2}
+.barra{display:flex;align-items:center;gap:30px;padding:22px max(24px,4vw)}
+.sello-logo{background:var(--crema);border-radius:6px;padding:6px 10px}
+.sello-logo img{height:60px;width:auto}
+.barra nav{display:flex;gap:28px;margin-left:auto;font:700 13px var(--f-texto);letter-spacing:.12em;text-transform:uppercase}
+.barra nav a{text-decoration:none}
+.barra nav a:hover{color:var(--dorado)}
+.barra .btn{min-height:46px;padding:0 22px;font-size:15px}
+.afiche{position:relative;flex:1;padding:10px max(24px,4vw) 0}
+.afiche .kick{display:block;margin-bottom:14px}
+.titulo{display:flex;flex-direction:column}
+.titulo .l1{display:flex;gap:28px;align-items:flex-end}
+.t-geo{font-size:clamp(120px,15vw,230px);color:var(--crema)}
+.t-expo{font-size:clamp(120px,15vw,230px);color:var(--naranja)}
+.t-fis{font-size:clamp(150px,19vw,300px);color:var(--dorado);margin-top:56px}
+.sello13{position:absolute;right:max(90px,8vw);top:60px;width:190px;height:190px;border-radius:50%;background:var(--dorado);color:var(--noche);display:grid;place-items:center;text-align:center;transform:rotate(10deg);z-index:4;box-shadow:0 20px 40px -18px rgba(0,0,0,.6)}
+.sello13 b{display:block;font:400 92px/0.8 var(--f-grito)}
+.sello13 span{display:block;max-width:7.2em;margin:6px auto 0;font:800 13px/1.2 var(--f-texto);text-transform:uppercase;letter-spacing:.1em}
+.bajada{display:flex;flex-direction:column;gap:26px;align-items:flex-start;padding:30px max(24px,4vw) 48px}
+.dia .etq{display:block;margin-bottom:30px}
+.bajada p{max-width:30em;font-size:19px;color:var(--crema-t)}
+.bajada p b{color:var(--crema);font-weight:inherit}
+.bajada .acciones{display:flex;gap:12px;flex-wrap:wrap}
+.cita{position:absolute;right:max(90px,8vw);bottom:150px;z-index:2;max-width:290px;font:italic 400 18px/1.45 var(--f-voz);color:var(--noche);background:rgba(252,229,211,.93);padding:14px 18px;border-radius:2px}
+.cita small{display:block;font:800 11px var(--f-texto);letter-spacing:.14em;text-transform:uppercase;margin-top:8px;font-style:normal;color:var(--vino-m)}
+.banda{display:flex;gap:26px;align-items:center;justify-content:center;padding:22px max(24px,4vw);background:var(--vino);flex-wrap:wrap}
+.banda b{font:400 30px var(--f-grito);text-transform:uppercase;letter-spacing:.02em}
+.banda span{color:var(--crema-t);font-size:15px}
+
+section{padding-block:120px;position:relative}
+.dia{background:var(--crema);color:var(--vino)}
+.dia .etq{color:var(--rojo)}
+.titular{font-size:clamp(96px,13vw,200px);line-height:.9;padding-top:.08em}
+
+/* ── Centenario (noche) ── */
+.cent .top{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:end}
+.cien{font-size:clamp(200px,24vw,380px);color:var(--naranja);line-height:.78}
+.cent .top h2{font:400 clamp(36px,4vw,58px)/1.02 var(--f-voz);max-width:12em;text-wrap:balance}
+.cent .top h2 em{color:var(--dorado)}
+.avog{margin-top:64px;font-size:clamp(48px,8vw,126px);color:var(--dorado);white-space:nowrap}
+.avog sup{font-size:.45em;vertical-align:.95em}
+.avog-pie{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:22px;padding-top:22px;border-top:1px solid rgba(252,229,211,.25)}
+.avog-pie p{color:var(--crema-t)}
+.avog-pie b{color:var(--crema);font-weight:inherit}
+.tray{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;margin-top:80px;align-items:center}
+.tray .lamina{background:var(--crema);padding:14px;border-radius:2px}
+.tray canvas{width:100%;aspect-ratio:4/3;display:block}
+.tray .lamina figcaption{color:var(--vino);font:400 13px/1.5 var(--f-texto);margin-top:10px;display:flex;justify-content:space-between;gap:16px}
+.tray .lamina figcaption b{color:var(--rojo)}
+.tray .lamina figcaption .dato{white-space:nowrap}
+.tray h3{font-size:56px;line-height:.98;letter-spacing:.01em}
+.tray p{margin-top:16px;color:var(--crema-t)}
+
+/* ── Áreas (día) ── */
+.contorno{color:transparent;-webkit-text-stroke:3px var(--vino)}
+.nube{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 30px;margin-top:22px}
+.nube .area{font-family:var(--f-grito);text-transform:uppercase;line-height:1;position:relative}
+.nube .area sup{font:700 13px var(--f-texto);letter-spacing:.1em;color:var(--vino-m);vertical-align:top;margin-left:6px;text-transform:none}
+.a1{font-size:118px;color:var(--vino)} .a2{font-size:96px;color:var(--rojo)} .a3{font-size:108px;color:var(--naranja-dia)}
+.a4{font-size:90px;color:var(--vino-m)} .a5{font-size:104px;color:var(--rojo)} .a6{font-size:116px;color:var(--vino)}
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px}
+.mods div{display:flex;gap:20px;align-items:center;background:var(--blanco);padding:22px 26px}
+.mods b{font:400 86px/0.8 var(--f-grito);color:var(--rojo)}
+
+/* ── Programa (día) ── */
+.cartelera{margin-top:30px;border-top:3px solid var(--vino)}
+.cartel{display:grid;grid-template-columns:260px 1fr 240px;gap:28px;padding:26px 0;border-bottom:3px solid var(--vino);align-items:center}
+.cartel .hora{font:400 64px/0.9 var(--f-grito);color:var(--rojo)}
+.cartel .hora.pc{font-size:38px;color:var(--vino-m)}
+.cartel h3{font:400 34px/1.05 var(--f-voz)}
+.cartel p{font-size:15px;margin-top:4px}
+.cartel .lugar{font:800 13px var(--f-texto);text-transform:uppercase;letter-spacing:.08em;text-align:right}
+.aviso{margin-top:18px;font-size:15px;color:var(--vino-m)}
+
+
+.p-pie{padding:12px 16px 26px;display:flex;gap:12px;align-items:center;border-top:1px solid rgba(252,229,211,.14)}
+.p-pie .pct{font:400 46px/0.8 var(--f-grito);color:var(--dorado)}
+.p-pie .btn{flex:1;justify-content:center;min-height:56px}
+
+footer{padding-block:54px;border-top:1px solid rgba(252,229,211,.14)}
+footer .wrap{display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+footer img{height:60px;width:auto}
+footer p{color:var(--crema-t);font-size:15px}
+footer .dir{margin-left:auto;text-align:right;font-size:15px}
+
+@media (max-width:900px){
+  .barra nav,.cita{display:none}
+  /* «Encuentra tu mesa» se queda en el celular: es lo que más se busca el día de la feria */
+  .barra{gap:12px;padding:16px 20px}
+  .barra .sello-logo img{height:48px}
+  .barra .btn{margin-left:auto;min-height:44px;padding:0 18px;font-size:14px}
+  /* Titulares y áreas a la medida de la pantalla: nada puede ser más ancho que el celular */
+  .titular{font-size:clamp(56px,19vw,200px)}
+  .nube{gap:8px 18px}
+  /* En el celular el riel es una barra inferior, al alcance del pulgar */
+  .riel{top:auto;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));transform:none;flex-direction:row;justify-content:space-between;gap:0;padding:4px 8px;overflow-x:auto;scrollbar-width:none}
+  .riel a{writing-mode:horizontal-tb;transform:none;padding:0 6px;min-height:44px;display:flex;align-items:center;white-space:nowrap;letter-spacing:.06em}
+  .riel .r-inicio,.riel .r-areas{display:none}
+  @media (max-width:360px){.riel a{padding:0 4px;font-size:10px;letter-spacing:.04em}}
+  footer{padding-bottom:90px}
+  .hero{min-height:0}
+  .hero .perrin{width:100%;opacity:.45}
+  .hero::before{background:linear-gradient(180deg,rgba(42,10,18,.55),var(--noche) 75%)}
+  .t-geo,.t-expo{font-size:27vw}.t-fis{font-size:31vw}
+  .titulo .l1{gap:14px}
+  .bajada .acciones .btn{width:100%}
+  .sello13{width:124px;height:124px;right:14px;top:auto;bottom:62px}.sello13 b{font-size:62px}.sello13 span{font-size:11px;margin-top:4px;letter-spacing:.06em}
+  .wrap > *{min-width:0}
+  .cent .top,.avog-pie,.tray,.mods{grid-template-columns:1fr}
+  .avog{white-space:normal}
+  .nube .area{font-size:clamp(30px,9.2vw,54px)!important;line-height:1;overflow-wrap:anywhere}
+  .cartel{grid-template-columns:1fr;gap:6px}.cartel .lugar{text-align:left}
+  footer .dir{margin-left:0;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}.btn:hover{transform:none}}
+/* ── Intro del logo (telón crema que sube) ── */
+.intro{position:fixed;inset:0;z-index:100;background:#FDE3CC;display:grid;place-items:center}
+.intro .escena{position:relative;width:min(70vmin,560px);aspect-ratio:1250/1234}
+.intro .escena img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+.intro .parte{opacity:0}
+.intro #i-completo{opacity:0;clip-path:inset(0 0 2% 0)}
+#i-anios{clip-path:polygon(4% 0,22% 0,22% 26%,4% 26%)}
+#i-geo{clip-path:polygon(22% 4%,61% 4%,61% 31%,11% 31%,11% 26%,22% 26%)}
+#i-atomo{clip-path:polygon(59% 7%,77% 7%,77% 24%,59% 24%)}
+#i-expo{clip-path:polygon(7% 31%,64% 31%,64% 20%,89% 20%,89% 55%,57% 55%,57% 66%,7% 66%)}
+#i-molec{clip-path:polygon(89% 17%,98% 17%,98% 73%,56% 73%,56% 55%,89% 55%)}
+#i-fisica{clip-path:polygon(8% 66%,95% 66%,95% 97%,8% 97%)}
+.intro .saltar{position:absolute;right:max(20px,3vw);bottom:max(20px,3vw);min-height:44px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:#7A1A2C;box-shadow:inset 0 0 0 2px #7A1A2C;font:800 14px var(--f-texto);cursor:pointer;transition:transform .22s var(--e-rebote)}
+.intro .saltar:hover{transform:translateY(-3px) scale(1.05)}
+body.con-intro{overflow:hidden}
+
+/* ── Catálogo de proyectos (día) ── */
+.filtros{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 28px}
+.filtro{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:var(--vino);box-shadow:inset 0 0 0 2px var(--vino);font:700 15px var(--f-texto);cursor:pointer;transition:transform .22s var(--e-rebote),background-color .15s}
+.filtro:hover{transform:translateY(-3px) scale(1.04)}
+.filtro.on{background:var(--vino);color:var(--crema)}
+.catalogo{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.ficha-p{display:flex;gap:18px;align-items:flex-start;background:var(--blanco);padding:20px 22px;border-radius:12px}
+.ficha-p .mesa{font-size:56px;color:var(--rojo);min-width:64px}
+.ficha-p h3{font:400 24px/1.1 var(--f-voz)}
+.ficha-p p{font-size:15px;color:var(--vino-m);margin-top:6px}
+.ficha-p .inst{color:var(--vino)}
+.vacio{margin-top:24px;padding:32px;border:2px dashed var(--vino);border-radius:12px;max-width:640px}
+.vacio p{margin-top:6px}
+/* Botones en secciones día */
+.dia .btn{background:var(--vino-m);color:var(--blanco)}
+.buscar-mesa{display:grid;gap:8px;margin-top:22px;max-width:640px}
+.buscar-mesa span{font:700 13px var(--f-texto);letter-spacing:.16em;text-transform:uppercase;color:var(--rojo)}
+.buscar-mesa input{min-height:56px;border-radius:999px;border:2px solid var(--vino);background:var(--blanco);color:var(--vino);padding:0 24px;font:500 17px var(--f-texto)}
+.buscar-mesa input:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+.ficha-p .zona-p{font-weight:700;color:var(--vino)}
+
+.ficha-p.con-foto{flex-wrap:wrap}
+.ficha-p .foto-p{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;margin:-6px -6px 4px;max-width:calc(100% + 12px);background:var(--crema)}
+
+/* ── Detalles del navegador con la paleta: barra de desplazamiento, selección y cursor ── */
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:rgba(217,164,65,.8) var(--noche);scrollbar-width:thin}}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--noche)}
+::-webkit-scrollbar-thumb{background:rgba(217,164,65,.8);border-radius:999px;border:3px solid var(--noche)}
+::-webkit-scrollbar-thumb:hover{background:var(--dorado)}
+::selection{background:var(--dorado);color:var(--noche)}
+.dia ::selection{background:var(--vino);color:var(--crema)}
+input{caret-color:var(--rojo)}
+.filtro:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+footer a{color:var(--crema);text-decoration-color:rgba(252,229,211,.4);text-underline-offset:3px}
+footer a:hover{color:var(--dorado)}
+.vacio .vacio-t{margin-top:0;font:400 24px/1.2 var(--f-voz);color:var(--vino)}
+
+/* ── Mapa de la feria (día) ── */
+.mapa-intro{max-width:46em;margin:18px 0 22px;color:var(--vino-m)}
+.ver-mapa{margin-top:10px;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:var(--vino);box-shadow:inset 0 0 0 2px var(--vino);font:700 13px var(--f-texto);cursor:pointer}
+.ficha-p .video-p{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:8px;overflow:hidden;background:#000;cursor:pointer;margin:-6px -6px 4px;max-width:calc(100% + 12px)}
+.video-p img{width:100%;height:100%;object-fit:cover;display:block}
+.video-p svg{position:absolute;left:50%;top:50%;width:68px;height:48px;transform:translate(-50%,-50%)}
+.video-p .play-f{fill:#212121;fill-opacity:.8;transition:fill .15s}
+.video-p:hover .play-f,.video-p:focus-visible .play-f{fill:#f00;fill-opacity:1}
+.video-p:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+.ver-mapa:hover{background:var(--vino);color:var(--crema)}
+.ver-mapa:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+.mapa-ficha{display:flex;gap:18px;align-items:center;margin-top:16px;background:var(--blanco);border-radius:12px;padding:16px 20px;border-left:0;box-shadow:inset 0 0 0 2px var(--dorado)}
+.mapa-ficha .mesa{font-size:56px;color:var(--rojo);min-width:64px;text-align:center}
+.mapa-ficha small{font:700 12px var(--f-texto);letter-spacing:.14em;text-transform:uppercase;color:var(--rojo)}
+.mapa-ficha h3{font:400 24px/1.15 var(--f-voz);margin-top:2px}
+.mapa-ficha p{font-size:15px;color:var(--vino-m);margin-top:4px}
+.mapa-ficha .cerrar{margin-left:auto;align-self:flex-start;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--vino);font:400 28px/1 var(--f-texto);cursor:pointer}
+.mapa-ficha .cerrar:hover{background:var(--crema)}
+.salas-t{font:400 32px/1 var(--f-grito);text-transform:uppercase;letter-spacing:.03em;color:var(--vino);margin-top:40px}
+.ficha-p .mesa.sigla,.mapa-ficha .mesa.sigla{font-size:30px;padding-top:8px}
+.abrir-mapa{margin-top:18px}

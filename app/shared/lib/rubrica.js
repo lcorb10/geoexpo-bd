@@ -1,0 +1,8 @@
+// Rúbrica Modalidad B: nota de 1 a 5 por criterio, todos con el mismo peso.
+// Es la misma que guarda 006_modalidad_b.sql. «niveles»: posición 0 = nota 1 … posición 4 = nota 5.
+export const RUBRICA_B = { formato: 'escala', minimo_evaluaciones: 2, criterios: [
+  { id: 'C1', nombre: 'Estética', niveles: ['Stand desordenado, sin material visual.', 'Material visual mínimo o ilegible.', 'Stand ordenado con póster básico (título y objetivo).', 'Póster claro con diagramas; montaje bien terminado.', 'Stand impecable: póster claro con diagramas, montaje bien terminado y presentación que se entiende a distancia.'] },
+  { id: 'C2', nombre: 'Explicación física', niveles: ['No identifica ningún principio físico.', 'Menciona una ley, pero no la relaciona con el proyecto.', 'Relaciona la ley con el proyecto de forma general.', 'Explica cada parte del montaje con la física correcta.', 'Explica cada parte con la física correcta y responde preguntas con soltura, usando magnitudes y unidades.'] },
+  { id: 'C3', nombre: 'Funcionamiento', niveles: ['El prototipo no funciona ni se muestra.', 'Funciona parcialmente o solo se describe.', 'Funciona en la mesa, con fallas o varios intentos.', 'Funciona de forma estable y demuestra el fenómeno en vivo.', 'Funciona de forma estable, demuestra el fenómeno en vivo y muestra mediciones o resultados.'] },
+  { id: 'C4', nombre: 'Impacto social', niveles: ['No identifica problemática ni ley a comprobar.', 'Problemática o ley vaga, sin aplicación clara.', 'Problemática o ley clara, aplicación general.', 'Aplicación o beneficiario concreto y justificado.', 'Aplicación concreta y justificada que compara la teoría con los resultados o demuestra su viabilidad.'] },
+] }

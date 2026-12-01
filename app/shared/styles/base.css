@@ -1,0 +1,22 @@
+/* Base compartida por jurado y comité (el sitio público trae la suya en site.css) */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--noche);color:var(--crema);font:400 var(--t-cuerpo)/1.6 var(--f-texto);min-height:100dvh}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.grito{font-family:var(--f-grito);text-transform:uppercase;line-height:.9;letter-spacing:.012em;font-weight:400}
+.etq{font:700 var(--t-etq) var(--f-texto);letter-spacing:.18em;text-transform:uppercase;color:var(--dorado)}
+.dato{font-variant-numeric:tabular-nums}
+.sello-logo{display:inline-block;background:var(--crema);border-radius:8px;padding:6px 10px}
+.sello-logo img{height:52px;width:auto}
+:focus-visible{outline:3px solid var(--dorado);outline-offset:3px}
+/* Detalles del navegador con la paleta (modo noche): barra de desplazamiento, selección y cursor */
+@supports not selector(::-webkit-scrollbar){html{scrollbar-color:rgba(217,164,65,.8) var(--noche);scrollbar-width:thin}}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--noche)}
+::-webkit-scrollbar-thumb{background:rgba(217,164,65,.8);border-radius:999px;border:3px solid var(--noche)}
+::-webkit-scrollbar-thumb:hover{background:var(--dorado)}
+::selection{background:var(--dorado);color:var(--noche)}
+input,textarea{caret-color:var(--dorado)}
