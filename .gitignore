@@ -15,3 +15,6 @@ __pycache__/
 *.mov
 
 # Datos de la lista del profesor (nombres de estudiantes): no se suben
+
+# Contexto local con detalles privados
+CONTEXTO.local.md
