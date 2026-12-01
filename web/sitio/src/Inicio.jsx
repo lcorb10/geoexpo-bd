@@ -186,7 +186,7 @@ export default function Inicio() {
       <div className="grito avog dato">6,022 140 76 × 10<sup>23</sup></div>
       <div className="avog-pie">
         <p><b>Partículas por mol.</b> Perrin fue de los primeros en medir el número de Avogadro siguiendo al microscopio granos suspendidos en agua, y le dio su nombre.</p>
-        <p>Conferencia: <b>«100 años del Número de Avogadro: del Movimiento Browniano a la Realidad Atómica»</b>, Dr. Erick Tuirán, PhD Johannes Gutenberg Universität Mainz.</p>
+        <p>Conferencia: <b>«100 años del Número de Avogadro: del Movimiento Browniano a la Realidad Atómica»</b>, Dr. Andrés Molina Ríos, conferencista invitado.</p>
       </div>
       <div className="tray">
         <Browniano />
@@ -212,8 +212,8 @@ export default function Inicio() {
       <span className="etq">Programa de cierre · Salón Magistral 21K</span>
       <h2 className="grito titular" style={{ color: 'var(--rojo)' }}>Programa</h2>
       <div className="cartelera">
-        <div className="cartel"><span className="hora pc grito">Realizada</span><div><h3>100 años del Número de Avogadro</h3><p>Conferencia · Dr. Erick Tuirán</p></div><span className="lugar">Salón Magistral 21K</span></div>
-        <div className="cartel"><span className="hora grito dato">4:30 pm</span><div><h3>Premio Maestro de Maestros Sommerfeld</h3><p>Al Prof. Dr. Carlos Barrera Rodríguez</p></div><span className="lugar">Bloque K · piso 2</span></div>
+        <div className="cartel"><span className="hora pc grito">Realizada</span><div><h3>100 años del Número de Avogadro</h3><p>Conferencia · Dr. Andrés Molina Ríos</p></div><span className="lugar">Salón Magistral 21K</span></div>
+        <div className="cartel"><span className="hora grito dato">4:30 pm</span><div><h3>Premio Maestro de Maestros Sommerfeld</h3><p>Al Prof. Dr. Ricardo Salcedo Vega</p></div><span className="lugar">Bloque K · piso 2</span></div>
         <div className="cartel"><span className="hora grito dato">5:00 pm</span><div><h3>Premiación de proyectos</h3><p>Mejores proyectos de primaria y bachillerato de Colombia</p></div><span className="lugar">Bloque K · piso 2</span></div>
       </div>
       <p className="aviso">La feria es el viernes 30 de octubre en el Coliseo Los Fundadores de la Universidad del Norte.</p>

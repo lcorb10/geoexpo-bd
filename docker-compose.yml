@@ -1,7 +1,8 @@
 # GeoExpo BD · orquestación
 #   db  → PostgreSQL 17 con el modelo y la lógica (sql/01…06 se cargan solos la primera vez)
 #   app → API REST + apps web. Es lo único expuesto al exterior (puerto 8080).
-# La base NO publica su puerto: el cliente nunca la toca; la app la alcanza por la red interna con el host «db».
+# La base solo escucha en 127.0.0.1 de este PC (para el editor de la demo): el cliente web nunca la toca;
+# la app la alcanza por la red interna con el host «db».
 # Variables opcionales en .env (ver .env.example).
 
 services:
@@ -17,6 +18,10 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data          # datos persistentes
       - ./sql:/docker-entrypoint-initdb.d:ro     # scripts de inicialización 01 → 06
+    # Solo para ESTE computador (127.0.0.1): permite abrir la base con un editor (DBeaver, pgAdmin) en la demo.
+    # Nadie más en la red puede conectarse; la app sigue entrando por la red interna con el host «db».
+    ports:
+      - "127.0.0.1:${PUERTO_BD:-5432}:5432"
     networks: [interna]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USUARIO:-geoexpo} -d ${DB_NOMBRE:-geoexpo}"]
