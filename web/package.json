@@ -1,0 +1,24 @@
+{
+  "name": "geoexpo-2026",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev:sitio": "vite --config vite.sitio.config.js",
+    "build:sitio": "vite build --config vite.sitio.config.js",
+    "dev:jurado": "vite --config vite.jurado.config.js",
+    "build:jurado": "vite build --config vite.jurado.config.js",
+    "dev:comite": "vite --config vite.comite.config.js",
+    "build:comite": "vite build --config vite.comite.config.js",
+    "build": "npm run build:sitio && npm run build:jurado && npm run build:comite"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.117.3",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.1.2",
+    "vite": "8.3.4"
+  }
+}

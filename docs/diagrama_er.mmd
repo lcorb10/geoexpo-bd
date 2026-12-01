@@ -1,0 +1,167 @@
+---
+config:
+  theme: neutral
+  er:
+    layoutDirection: LR
+---
+erDiagram
+    ZONAS ||--o{ PROYECTOS : "ubica"
+    ASIGNATURAS ||--o{ PROYECTOS : "clasifica"
+    ASIGNATURAS ||--o{ CURSOS : "tiene"
+    CURSOS ||--o{ PROYECTOS : "nrc"
+    EVALUADORES ||--o{ CURSOS : "dicta"
+    EVALUADORES ||--o{ EVALUADOR_ASIGNATURAS : "dicta"
+    ASIGNATURAS ||--o{ EVALUADOR_ASIGNATURAS : "dictada por"
+    LABORATORIOS ||--o{ EVALUADORES : "asistente de"
+    LABORATORIOS ||--o{ APOYOS_LABORATORIO : "recibe"
+    EVALUADORES ||--o{ APOYOS_LABORATORIO : "apoya"
+    PROYECTOS ||--|{ INTEGRANTES : "tiene"
+    PROYECTOS ||--o{ PROYECTO_PROFESORES : "guiado por"
+    EVALUADORES ||--o{ PROYECTO_PROFESORES : "guia"
+    PROYECTOS ||--o{ ASIGNACIONES : "recibe"
+    EVALUADORES ||--o{ ASIGNACIONES : "evalua"
+    ASIGNACIONES ||--o| EVALUACIONES : "produce"
+    EVALUACIONES ||--|{ NOTAS : "contiene"
+    CRITERIOS ||--o{ NOTAS : "califica"
+    RUBRICA ||--|{ CRITERIOS : "agrupa"
+    CRITERIOS ||--|{ NIVELES : "describe"
+    EVALUADORES ||--o{ SESIONES : "abre"
+    EVALUADORES ||--o| INTENTOS_PIN : "registra"
+    PROYECTOS ||--o| PREMIOS : "gana"
+
+    ZONAS {
+        varchar id PK
+        text nombre
+        int orden
+    }
+    LABORATORIOS {
+        char codigo PK
+        text nombre UK
+    }
+    ASIGNATURAS {
+        serial id PK
+        text nombre UK
+        bool activa
+        bool evaluable
+    }
+    CURSOS {
+        varchar nrc PK
+        int asignatura_id FK
+        int evaluador_id FK
+    }
+    EVALUADORES {
+        serial id PK
+        text nombre UK
+        text correo UK
+        text pin_hash
+        bool activo
+        int cupo
+        int minimo
+        char laboratorio FK
+    }
+    EVALUADOR_ASIGNATURAS {
+        int evaluador_id PK,FK
+        int asignatura_id PK,FK
+    }
+    APOYOS_LABORATORIO {
+        int evaluador_id PK,FK
+        char laboratorio PK,FK
+        int cantidad
+    }
+    PROYECTOS {
+        serial id PK
+        int mesa UK
+        text titulo
+        text institucion
+        int asignatura_id FK
+        varchar nrc FK
+        varchar zona_id FK
+        text area
+        char modalidad
+        text categoria
+        text estado
+        bool publicado
+        text imagen_ruta
+    }
+    INTEGRANTES {
+        serial id PK
+        int proyecto_id FK
+        text nombre
+        smallint orden
+    }
+    PROYECTO_PROFESORES {
+        int proyecto_id PK,FK
+        int evaluador_id PK,FK
+    }
+    ASIGNACIONES {
+        int proyecto_id PK,FK
+        int evaluador_id PK,FK
+        text origen
+        timestamptz creada
+    }
+    EVALUACIONES {
+        bigserial id PK
+        int proyecto_id FK
+        int evaluador_id FK
+        numeric porcentaje
+        bool destacar
+        timestamptz actualizada
+    }
+    NOTAS {
+        bigint evaluacion_id PK,FK
+        int criterio_id PK,FK
+        smallint nota
+    }
+    RUBRICA {
+        smallint id PK
+        int minimo_evaluaciones
+    }
+    CRITERIOS {
+        serial id PK
+        smallint rubrica_id FK
+        varchar codigo UK
+        text nombre
+        numeric peso
+    }
+    NIVELES {
+        int criterio_id PK,FK
+        smallint nota PK
+        text descriptor
+    }
+    SESIONES {
+        uuid token PK
+        int evaluador_id FK
+        timestamptz expira
+    }
+    INTENTOS_PIN {
+        int evaluador_id PK,FK
+        int fallos
+        timestamptz bloqueado_hasta
+    }
+    PREMIOS {
+        int proyecto_id PK,FK
+        text resultado
+        int puesto
+        text origen
+    }
+    USUARIOS_COMITE {
+        serial id PK
+        text email UK
+        text nombre
+        text clave_hash
+    }
+    PUESTOS_MAPA {
+        int mesa PK
+        real x
+        real y
+        text etiqueta UK
+    }
+    AUDITORIA {
+        bigserial id PK
+        text tabla
+        text operacion
+        jsonb antes
+        jsonb despues
+        text usuario
+        timestamptz fecha
+    }

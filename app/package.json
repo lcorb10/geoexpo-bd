@@ -1,24 +1,19 @@
 {
-  "name": "geoexpo-2026",
+  "name": "geoexpo-bd-api",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "API REST de GeoExpo BD: CRUD y lógica de la base PostgreSQL",
   "type": "module",
+  "main": "src/index.js",
   "scripts": {
-    "dev:sitio": "vite --config vite.sitio.config.js",
-    "build:sitio": "vite build --config vite.sitio.config.js",
-    "dev:jurado": "vite --config vite.jurado.config.js",
-    "build:jurado": "vite build --config vite.jurado.config.js",
-    "dev:comite": "vite --config vite.comite.config.js",
-    "build:comite": "vite build --config vite.comite.config.js",
-    "build": "npm run build:sitio && npm run build:jurado && npm run build:comite"
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
   },
+  "engines": { "node": ">=20" },
   "dependencies": {
-    "@supabase/supabase-js": "2.117.3",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-react": "6.1.2",
-    "vite": "8.3.4"
+    "express": "4.21.2",
+    "jsonwebtoken": "9.0.2",
+    "pg": "8.13.1",
+    "swagger-ui-express": "5.0.1"
   }
 }

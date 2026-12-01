@@ -51,7 +51,7 @@ $$;
 -- ¿El proyecto es de un estudiante de este evaluador? Regla «nadie evalúa a sus propios estudiantes»:
 --   1) el evaluador figura como profesor del proyecto, o
 --   2) dicta el NRC del proyecto, o
---   3) si el proyecto no trae ni profesores ni NRC, dicta algún curso de la misma asignatura.
+--   3) si el proyecto no trae ni profesores ni NRC, dicta la misma asignatura.
 create or replace function es_propio(p_proyecto int, p_evaluador int)
 returns boolean
 language sql stable as $$
@@ -59,8 +59,8 @@ language sql stable as $$
                   where pp.proyecto_id = p_proyecto and pp.evaluador_id = p_evaluador)
       or exists (select 1 from proyectos p join cursos c on c.nrc = p.nrc
                   where p.id = p_proyecto and c.evaluador_id = p_evaluador)
-      or exists (select 1 from proyectos p join cursos c on c.asignatura_id = p.asignatura_id
-                  where p.id = p_proyecto and c.evaluador_id = p_evaluador and p.nrc is null
+      or exists (select 1 from proyectos p join evaluador_asignaturas ea on ea.asignatura_id = p.asignatura_id
+                  where p.id = p_proyecto and ea.evaluador_id = p_evaluador and p.nrc is null
                     and not exists (select 1 from proyecto_profesores pp where pp.proyecto_id = p.id));
 $$;
 

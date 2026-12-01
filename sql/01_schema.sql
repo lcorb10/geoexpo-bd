@@ -55,6 +55,14 @@ create table cursos (
   evaluador_id   int          references evaluadores(id) on delete set null
 );
 
+-- Asignaturas que dicta cada docente (N:M). Respaldo de la regla «no evaluar a sus estudiantes»
+-- cuando el proyecto no trae NRC ni profesores.
+create table evaluador_asignaturas (
+  evaluador_id   int  not null references evaluadores(id) on delete cascade,
+  asignatura_id  int  not null references asignaturas(id) on delete cascade,
+  primary key (evaluador_id, asignatura_id)
+);
+
 -- Un profesor del coliseo que además apoya un laboratorio con hasta «cantidad» proyectos
 create table apoyos_laboratorio (
   evaluador_id  int      not null references evaluadores(id) on delete cascade,

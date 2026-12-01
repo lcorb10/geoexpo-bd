@@ -63,6 +63,12 @@ select c.nrc, a.id, e.id
   join asignaturas a on a.nombre = c.asignatura
   join evaluadores e on e.nombre = c.profesor;
 
+-- Asignaturas que dicta cada docente: las de sus cursos, y Hernán además dicta Física Mecánica
+insert into evaluador_asignaturas (evaluador_id, asignatura_id)
+select distinct evaluador_id, asignatura_id from cursos where evaluador_id is not null
+union
+select e.id, a.id from evaluadores e, asignaturas a where e.nombre = 'Hernán Vidal Ospina' and a.nombre = 'Física Mecánica';
+
 -- Fabián apoya al asistente de Mecánica con hasta 3 proyectos
 insert into apoyos_laboratorio (evaluador_id, laboratorio, cantidad)
 select id, 'LM', 3 from evaluadores where nombre = 'Fabián Rojas Peña';
