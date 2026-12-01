@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { supabase } from '@shared/lib/supabase.js'
+import { pedir, leer, crear, cambiar as cambiarApi, poner, borrar as borrarApi } from '@shared/lib/api.js'
 import { mesaVisible } from '@shared/lib/mapa.js'
 import { Paginador, Pestanas, usePaginas } from '../paginas.jsx'
 import { aCSV, descargar, pct, motivo, SIN_EVALUAR } from '../util.js'
@@ -52,15 +52,17 @@ export default function Resultados() {
   const [cfg, setCfg] = useState({ grupo: 'asignatura', regla: 'manual', umbralG: 85, umbralR: 65, nG: 2, nR: 3 })
   const [final, setFinal] = useState(false)
   const [error, setError] = useState(null)
+  const [aviso, setAviso] = useState(null)
+  const [calculando, setCalculando] = useState(false)
   const [grupoSel, setGrupoSel] = useState(null)
   const cargar = async () => {
     try {
       const [r, e, c, p, d] = await Promise.all([
-        supabase.from('resultados').select('*'),
-        supabase.from('evaluaciones').select('proyecto_id,respuestas'),
-        supabase.from('rubrica').select('config').eq('id', 1).maybeSingle(),
-        supabase.from('premios').select('proyecto_id,resultado,puesto'),
-        supabase.from('proyectos').select('id,integrantes,profesores'),
+        leer('/resultados'),
+        leer('/evaluaciones'),
+        leer('/rubrica'),
+        leer('/premios'),
+        leer('/proyectos'),
       ])
       const fallo = [r, e, c, p, d].find(x => x.error)
       if (fallo) { setError(motivo(fallo.error)); return }
@@ -72,7 +74,7 @@ export default function Resultados() {
       }
       const datos = new Map((d.data ?? []).map(x => [x.id, x]))
       setError(null)
-      setCriterios(c.data?.config?.criterios ?? [])
+      setCriterios(c.data?.criterios ?? [])
       setPremios(new Map((p.data ?? []).map(x => [x.proyecto_id, { resultado: x.resultado, puesto: x.puesto }])))
       setFilas((r.data ?? []).filter(f => f.asignatura !== SIN_EVALUAR).map(f => ({
         ...f, nota: notaDe(f.promedio),
@@ -89,8 +91,8 @@ export default function Resultados() {
     if (marca && marca.resultado !== 'Ganador') marca = { ...marca, puesto: null }
     setPremios(m => { const n = new Map(m); marca ? n.set(id, marca) : n.delete(id); return n })
     const { error } = marca
-      ? await supabase.from('premios').upsert({ proyecto_id: id, resultado: marca.resultado, puesto: marca.puesto ?? null, elegido: new Date().toISOString() })
-      : await supabase.from('premios').delete().eq('proyecto_id', id)
+      ? await poner(`/premios/${id}`, { resultado: marca.resultado, puesto: marca.puesto ?? null })
+      : await borrarApi(`/premios/${id}`)
     if (error) { setPremios(antes); setError('No se guardó la elección. ' + motivo(error)) }
   }
 
@@ -116,12 +118,24 @@ export default function Resultados() {
       [f => coma(f.nota), 'Nota (1-5)'], [f => coma(f.promedio), 'Promedio %'],
     ]))
 
+  // Regla acordada: los 3 mejores promedios de toda la feria. La calcula la base (procedimiento finalizar_resultados)
+  const calcularTop3 = async () => {
+    setCalculando(true); setAviso(null); setError(null)
+    const { data, error } = await crear('/resultados/finalizar')
+    setCalculando(false)
+    if (error) { setError('No se calcularon los ganadores. ' + motivo(error)); return }
+    setCfg(c => ({ ...c, grupo: 'general', regla: 'manual' }))
+    setAviso('Ganadores de la feria (top 3 general): ' + data.lista.map(g => `${g.puesto}.º mesa ${g.mesa} · ${g.titulo} (${coma(g.promedio)} %)`).join(' · '))
+    cargar()
+  }
+
   const cab = (
     <header className="cm-cab">
       <div><span className="etq">Clasificación</span><h1 className="grito">Resultados</h1></div>
       <div className="fila" style={{ gap: 10 }}>
         <button className="btn-c sec" onClick={cargar}>Actualizar</button>
         <button className="btn-c sec" disabled={!todos.length} onClick={exportar}>Exportar a Excel (CSV)</button>
+        <button className="btn-c sec" disabled={calculando} onClick={calcularTop3}>{calculando ? 'Calculando…' : 'Calcular top 3'}</button>
         <button className="btn-c" disabled={!todos.length} onClick={() => { setFinal(true); scrollTo(0, 0) }}>Finalizar resultados</button>
       </div>
     </header>
@@ -174,6 +188,7 @@ export default function Resultados() {
   return (<>
     {cab}
     {error && <div className="msg mal" role="alert">{error}</div>}
+    {aviso && <div className="msg ok" role="status">{aviso}</div>}
 
     <div className="panel">
       <h2>Reglas</h2>

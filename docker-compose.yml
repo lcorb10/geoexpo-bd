@@ -1,0 +1,58 @@
+# GeoExpo BD · orquestación
+#   db  → PostgreSQL 17 con el modelo y la lógica (sql/01…06 se cargan solos la primera vez)
+#   app → API REST + apps web. Es lo único expuesto al exterior (puerto 8080).
+# La base NO publica su puerto: el cliente nunca la toca; la app la alcanza por la red interna con el host «db».
+# Variables opcionales en .env (ver .env.example).
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: geoexpo-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NOMBRE:-geoexpo}
+      POSTGRES_USER: ${DB_USUARIO:-geoexpo}
+      POSTGRES_PASSWORD: ${DB_CLAVE:-geoexpo-local}
+      TZ: America/Bogota
+    volumes:
+      - pgdata:/var/lib/postgresql/data          # datos persistentes
+      - ./sql:/docker-entrypoint-initdb.d:ro     # scripts de inicialización 01 → 06
+    networks: [interna]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USUARIO:-geoexpo} -d ${DB_NOMBRE:-geoexpo}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    image: geoexpo-bd-app
+    container_name: geoexpo-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db                                 # nombre del servicio en la red de Docker
+      PGPORT: 5432
+      PGDATABASE: ${DB_NOMBRE:-geoexpo}
+      PGUSER: ${DB_USUARIO:-geoexpo}
+      PGPASSWORD: ${DB_CLAVE:-geoexpo-local}
+      JWT_SECRETO: ${JWT_SECRETO:-cambie-este-secreto}
+      FOTOS_DIR: /datos/fotos
+      PORT: 3000
+    ports:
+      - "${PUERTO_APP:-8080}:3000"
+    volumes:
+      - fotos:/datos/fotos                       # fotos de los proyectos
+    networks: [interna]
+
+networks:
+  interna:
+    driver: bridge
+
+volumes:
+  pgdata:
+  fotos:

@@ -1,8 +1,8 @@
 {
   "name": "Jurado · Geo-ExpoFísica 2026",
   "short_name": "Jurado GeoExpo",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "/jurado/",
+  "scope": "/jurado/",
   "display": "standalone",
   "background_color": "#2A0A12",
   "theme_color": "#2A0A12",

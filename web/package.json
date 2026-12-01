@@ -1,5 +1,5 @@
 {
-  "name": "geoexpo-2026",
+  "name": "geoexpo-bd-web",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -13,7 +13,6 @@
     "build": "npm run build:sitio && npm run build:jurado && npm run build:comite"
   },
   "dependencies": {
-    "@supabase/supabase-js": "2.117.3",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },

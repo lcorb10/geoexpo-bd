@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { supabase } from '@shared/lib/supabase.js'
+import { pedir, leer, crear, cambiar as cambiarApi, poner, borrar as borrarApi } from '@shared/lib/api.js'
 import { motivo, primerError } from '../util.js'
 import { Paginador, Pestanas, usePaginas } from '../paginas.jsx'
 
@@ -19,16 +19,16 @@ export default function Resumen({ ir }) {
       let r, a, cfg
       try {
         [r, a, cfg] = await Promise.all([
-          supabase.from('resultados').select('*').order('mesa'),
-          supabase.from('avance_evaluadores').select('*').order('nombre'),
-          supabase.from('rubrica').select('config').eq('id', 1).maybeSingle(),
+          leer('/resultados'),
+          leer('/avance'),
+          leer('/rubrica'),
         ])
       } catch (e) { if (vivo) setError(motivo(e)); return }
       if (!vivo) return
       const err = primerError(r, a)
       if (err) { setError(motivo(err)); return }
       setError(null)
-      setD({ proyectos: r.data ?? [], evaluadores: a.data ?? [], minimo: cfg.data?.config?.minimo_evaluaciones ?? 2 })
+      setD({ proyectos: r.data ?? [], evaluadores: a.data ?? [], minimo: cfg.data?.minimo_evaluaciones ?? 2 })
       setHora(new Date())
     }
     cargar(); const id = setInterval(cargar, 20000)

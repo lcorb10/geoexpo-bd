@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { supabase } from '@shared/lib/supabase.js'
+import { pedir, leer, crear, cambiar as cambiarApi, poner, borrar as borrarApi } from '@shared/lib/api.js'
 import { URL_JURADO } from '@shared/lib/urls.js'
 import { pinAleatorio, parsearNRCs, motivo, primerError, norm } from '../util.js'
 import { LABORATORIOS } from './Asignacion.jsx'
@@ -26,9 +26,9 @@ export default function Evaluadores() {
     let e, a, av
     try {
       [e, a, av] = await Promise.all([
-        supabase.from('evaluadores').select('id, nombre, activo, asignaturas, nrcs, cupo, minimo, laboratorio, apoyo_lab, correo').order('nombre'),
-        supabase.from('asignaturas').select('*').order('nombre'),
-        supabase.from('avance_evaluadores').select('evaluador_id, asignadas, hechas'),
+        leer('/evaluadores'),
+        leer('/asignaturas'),
+        leer('/avance'),
       ])
     } catch (x) { setErrorCarga(motivo(x)); return }
     const err = primerError(e, a)
@@ -50,9 +50,12 @@ export default function Evaluadores() {
     const usados = new Set(), nuevas = [], fallos = []
     for (const { nombre, nrcs } of entradas) {
       const pin = pinAleatorio(usados); usados.add(pin)
-      const { error } = await supabase.rpc('fijar_pin', { p_nombre: nombre, p_pin: pin })
+      // Si ya existe, solo cambia su PIN; si no, se crea con su PIN (y sus NRC)
+      const existente = (lista ?? []).find(v => norm(v.nombre) === norm(nombre))
+      const { error } = existente
+        ? await poner(`/evaluadores/${existente.id}/pin`, { pin })
+        : await crear('/evaluadores', { nombre, pin, ...(nrcs?.length ? { nrcs } : {}) })
       if (error) { fallos.push(`${nombre}: ${motivo(error)}`); continue }
-      if (nrcs?.length) await supabase.from('evaluadores').update({ nrcs }).eq('nombre', nombre)
       nuevas.push({ nombre, pin })
     }
     setTarjetas(t => [...t.filter(x => !nuevas.some(n => n.nombre === x.nombre)), ...nuevas])
@@ -69,7 +72,7 @@ export default function Evaluadores() {
     if (ns.length) { crearPines(ns); setNombres('') }
   }
   const alternar = async v => {
-    const { error } = await supabase.from('evaluadores').update({ activo: !v.activo }).eq('id', v.id)
+    const { error } = await cambiarApi(`/evaluadores/${v.id}`, { activo: !v.activo })
     setMsg(error ? ['mal', `No se pudo ${v.activo ? 'desactivar' : 'activar'} a ${v.nombre}. ${motivo(error)}`] : ['ok', `${v.nombre} quedó ${v.activo ? 'inactivo: ya no aparece en el ingreso del jurado' : 'activo'}.`])
     cargar()
   }
@@ -77,7 +80,7 @@ export default function Evaluadores() {
     const nrcs = parsearNRCs(texto)
     if (nrcs.join(',') === (v.nrcs ?? []).join(',')) return
     setLista(l => l.map(x => x.id === v.id ? { ...x, nrcs } : x))
-    const { error } = await supabase.from('evaluadores').update({ nrcs }).eq('id', v.id)
+    const { error } = await cambiarApi(`/evaluadores/${v.id}`, { nrcs })
     setMsg(error ? ['mal', 'No se guardaron los NRC. ' + motivo(error)] : ['ok', `NRC de ${v.nombre}: ${nrcs.join(', ') || 'ninguno'}.`])
     if (error) cargar()
   }
@@ -86,7 +89,7 @@ export default function Evaluadores() {
     if (cupo != null && !(cupo >= CUPO_MINIMO)) { setMsg(['mal', `El cupo mínimo es ${CUPO_MINIMO} proyectos por profesor.`]); cargar(); return }
     if (cupo === (v.cupo ?? null)) return
     setLista(l => l.map(x => x.id === v.id ? { ...x, cupo } : x))
-    const { error } = await supabase.from('evaluadores').update({ cupo }).eq('id', v.id)
+    const { error } = await cambiarApi(`/evaluadores/${v.id}`, { cupo })
     setMsg(error ? ['mal', 'No se guardó el cupo. ' + motivo(error)] : ['ok', `Cupo de ${v.nombre}: ${cupo ?? 'sin límite'}.`])
     if (error) cargar()
   }
@@ -95,7 +98,7 @@ export default function Evaluadores() {
     if (minimo != null && !(minimo >= 1)) { setMsg(['mal', 'El mínimo debe ser 1 o más.']); cargar(); return }
     if (minimo === (v.minimo ?? null)) return
     setLista(l => l.map(x => x.id === v.id ? { ...x, minimo } : x))
-    const { error } = await supabase.from('evaluadores').update({ minimo }).eq('id', v.id)
+    const { error } = await cambiarApi(`/evaluadores/${v.id}`, { minimo })
     setMsg(error ? ['mal', 'No se guardó el mínimo. ' + motivo(error)] : ['ok', `Mínimo de ${v.nombre}: ${minimo ?? 'ninguno'}.`])
     if (error) cargar()
   }
@@ -106,7 +109,7 @@ export default function Evaluadores() {
     if (n) apoyo_lab[lab] = n; else delete apoyo_lab[lab]
     if (n === (v.apoyo_lab?.[lab] ?? 0)) return
     setLista(l => l.map(x => x.id === v.id ? { ...x, apoyo_lab } : x))
-    const { error } = await supabase.from('evaluadores').update({ apoyo_lab }).eq('id', v.id)
+    const { error } = await cambiarApi(`/evaluadores/${v.id}`, { apoyo_lab })
     setMsg(error ? ['mal', 'No se guardó el apoyo en laboratorio. ' + motivo(error)] : ['ok', n ? `${v.nombre} apoya con hasta ${n} del ${LABORATORIOS[lab]}.` : `${v.nombre} ya no apoya el ${LABORATORIOS[lab]}.`])
     if (error) cargar()
   }
@@ -115,20 +118,20 @@ export default function Evaluadores() {
     if (correo === (v.correo ?? null)) return
     if (correo && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) { setMsg(['mal', `«${correo}» no parece un correo.`]); cargar(); return }
     setLista(l => l.map(x => x.id === v.id ? { ...x, correo } : x))
-    const { error } = await supabase.from('evaluadores').update({ correo }).eq('id', v.id)
+    const { error } = await cambiarApi(`/evaluadores/${v.id}`, { correo })
     setMsg(error ? ['mal', 'No se guardó el correo. ' + motivo(error)] : ['ok', `Correo de ${v.nombre}: ${correo ?? 'ninguno'}.`])
     if (error) cargar()
   }
   const guardarLab = async (v, laboratorio) => {
     setLista(l => l.map(x => x.id === v.id ? { ...x, laboratorio } : x))
-    const { error } = await supabase.from('evaluadores').update({ laboratorio }).eq('id', v.id)
+    const { error } = await cambiarApi(`/evaluadores/${v.id}`, { laboratorio })
     setMsg(error ? ['mal', 'No se guardó el laboratorio. ' + motivo(error)] : ['ok', laboratorio ? `${v.nombre} evalúa solo el ${LABORATORIOS[laboratorio]}.` : `${v.nombre} ya no es asistente de laboratorio.`])
     if (error) cargar()
   }
   const marcarAsig = async (v, id) => {
     const nuevas = v.asignaturas.includes(id) ? v.asignaturas.filter(x => x !== id) : [...v.asignaturas, id]
     setLista(l => l.map(x => x.id === v.id ? { ...x, asignaturas: nuevas } : x))
-    const { error } = await supabase.from('evaluadores').update({ asignaturas: nuevas }).eq('id', v.id)
+    const { error } = await cambiarApi(`/evaluadores/${v.id}`, { asignaturas: nuevas })
     // Si no se guardó, se deshace en pantalla para no mostrar algo que el servidor no tiene
     if (error) { setLista(l => l.map(x => x.id === v.id ? { ...x, asignaturas: v.asignaturas } : x)); setMsg(['mal', 'No se guardó la asignatura. ' + motivo(error)]) }
   }

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { supabase } from '@shared/lib/supabase.js'
+import { pedir, leer, crear, cambiar as cambiarApi, poner, borrar as borrarApi } from '@shared/lib/api.js'
 import MapaColiseo from '@shared/components/MapaColiseo.jsx'
 import { ENTRADA, SALAS, ZONAS_DEL_PLANO, enColiseo, esLateral, esSinNumero, numeroLateral, mesaVisible, enPlano, salaDeMesa, zonaDeMesa, porUbicar, libreEnSala, libreEnBanca, esNueva, movida, nuevas, conNumero, motivoNumero, numeroSugerido, posicionFija, etiquetaDe, lateralesUsados, lateralSugerido, INTERNO_LATERAL, RECINTO, PLANO } from '@shared/lib/mapa.js'
 import { usePuestos, cambiarPuestoLocal, quitarPuestoLocal, recargarPuestos } from '@shared/lib/puestos.js'
@@ -34,9 +34,9 @@ export default function Mapa() {
     let p, z, a
     try {
       [p, z, a] = await Promise.all([
-        supabase.from('proyectos').select('*, asignaturas(nombre)').order('mesa'),
-        supabase.from('zonas').select('id'),
-        supabase.from('asignaturas').select('*').order('nombre'),
+        leer('/proyectos'),
+        leer('/zonas'),
+        leer('/asignaturas'),
       ])
     } catch (e) { setError(motivo(e)); return }
     const err = primerError(p, z)
@@ -80,11 +80,11 @@ export default function Mapa() {
   const mover = moviendo ? lista.find(p => p.id === moviendo) : null
 
   // ── Escrituras ──
-  const actualizar = (id, cambios) => supabase.from('proyectos').update(cambios).eq('id', id)
+  const actualizar = (id, cambios) => cambiarApi(`/proyectos/${id}`, cambios)
   // Plano: se ve al instante; si el servidor no lo guarda, se vuelve a leer lo que hay
   const guardarPuesto = async fila => {
     cambiarPuestoLocal(fila)
-    const { error } = await supabase.from('puestos_mapa').upsert({ ...fila, actualizado: new Date().toISOString() })
+    const { error } = await poner(`/puestos-mapa/${fila.mesa}`, fila)
     if (error) { setMsg(['mal', 'No se guardó en el servidor. ' + motivo(error)]); recargarPuestos(); return false }
     return true
   }
@@ -96,7 +96,7 @@ export default function Mapa() {
   }
   const quitarPuesto = async (m, exito) => {
     quitarPuestoLocal(m)
-    const { error } = await supabase.from('puestos_mapa').delete().eq('mesa', m)
+    const { error } = await borrarApi(`/puestos-mapa/${m}`)
     if (error) { setMsg(['mal', 'No se pudo. ' + motivo(error)]); recargarPuestos() } else setMsg(['ok', exito])
   }
   // Tipo «Número»: se ve el número que se elija. Tipo «Lateral»: se ve «Lateral N» y el número de mesa queda por dentro (170+)
@@ -152,7 +152,7 @@ export default function Mapa() {
       noVino ? `«${p.titulo}» quedó como «no vino»: la mesa ${p.mesa} está libre y el proyecto ya no aparece en el sitio.` : `«${p.titulo}» pasó a «por ubicar» y la mesa ${p.mesa} quedó libre.`)
     if (ok) setSel({ mesa: p.mesa })
   }
-  const crearZonas = () => ejecutar([() => supabase.from('zonas').upsert(faltanZonas)], 'Zonas del plano creadas: A–F del coliseo, laterales, entrada, los tres laboratorios y el pasillo.')
+  const crearZonas = () => ejecutar(faltanZonas.map(z => () => poner(`/zonas/${z.id}`, z)), 'Zonas del plano creadas: A–F del coliseo, laterales, entrada, los tres laboratorios y el pasillo.')
   const ajustarZonas = () => ejecutar(desajustados.map(p => () => actualizar(p.id, { zona_id: zonaDeMesa(p.mesa) })), `Se ajustó la zona de ${desajustados.length} proyectos según su número de mesa.`)
 
   const elegirMesa = m => {

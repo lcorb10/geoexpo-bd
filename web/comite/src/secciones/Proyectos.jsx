@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { supabase } from '@shared/lib/supabase.js'
+import { pedir, leer, crear, cambiar as cambiarApi, poner, borrar as borrarApi } from '@shared/lib/api.js'
 import { Paginador, Pestanas, usePaginas } from '../paginas.jsx'
 import FichaProyecto from './FichaProyecto.jsx'
 import { SALAS, ENTRADA, MESAS_COLISEO, esLateral, esSinNumero, esNueva, etiquetaDe, salaDeMesa, porUbicar } from '@shared/lib/mapa.js'
@@ -41,10 +41,10 @@ export default function Proyectos() {
     let a, z, p, s
     try {
       [a, z, p, s] = await Promise.all([
-        supabase.from('asignaturas').select('*').order('nombre'),
-        supabase.from('zonas').select('*').order('orden'),
-        supabase.from('proyectos').select('*, asignaturas(nombre)').order('mesa'),
-        supabase.from('asignaciones').select('proyecto_id'),
+        leer('/asignaturas'),
+        leer('/zonas'),
+        leer('/proyectos'),
+        leer('/asignaciones'),
       ])
     } catch (e) { setErrorCarga(motivo(e)); return }
     const err = primerError(a, z, p)
@@ -106,7 +106,7 @@ export default function Proyectos() {
   const validas = filas.filter(f => !f.errores.length)
   const conFoto = validas.filter(f => f.imagen).length
 
-  // Copia una foto a Supabase (reducida); si el origen no lo permite, la deja enlazada
+  // Copia una foto al servidor (reducida); si el origen no lo permite, la deja enlazada
   const traerFoto = async (mesa, id, url) => {
     for (const fuente of candidatosImagen(url)) {
       try {
@@ -115,14 +115,12 @@ export default function Proyectos() {
         const blob = await r.blob()
         if (!blob.type.startsWith('image/')) continue
         const reducida = await reducirImagen(blob)
-        const ruta = `mesa-${mesa}-${Date.now()}.webp`
-        const { error } = await supabase.storage.from('proyectos').upload(ruta, reducida, { contentType: 'image/webp', upsert: true })
+        const { error } = await pedir(`/proyectos/${id}/foto`, { metodo: 'PUT', binario: reducida })
         if (error) continue
-        await supabase.from('proyectos').update({ imagen_url: supabase.storage.from('proyectos').getPublicUrl(ruta).data.publicUrl }).eq('id', id)
         return 'copiada'
       } catch { /* origen sin permiso de lectura (CORS) o privado: probar el siguiente */ }
     }
-    await supabase.from('proyectos').update({ imagen_url: enlaceVisible(url) }).eq('id', id)
+    await cambiarApi(`/proyectos/${id}`, { imagen_url: enlaceVisible(url) })
     return 'enlazada'
   }
 
@@ -130,17 +128,17 @@ export default function Proyectos() {
     setMsg(null)
     const zonasNuevas = [...new Set(validas.map(f => f.fila.zona_id).filter(Boolean))].filter(z => !zonas.some(x => x.id === z))
     if (zonasNuevas.length) {
-      const { error } = await supabase.from('zonas').insert(zonasNuevas.map((id, k) => ({ id, nombre: 'Zona ' + id, orden: zonas.length + k + 1 })))
+      let error = null
+      for (const [k, id] of zonasNuevas.entries()) { ({ error } = await poner(`/zonas/${id}`, { nombre: 'Zona ' + id, orden: zonas.length + k + 1 })); if (error) break }
       if (error) { setMsg(['mal', 'No se pudieron crear las zonas. ' + motivo(error)]); return }
     }
-    const { error } = await supabase.from('proyectos').upsert(validas.map(f => f.fila), { onConflict: 'mesa' })
+    const { data: importados, error } = await crear('/proyectos/importar', validas.map(f => f.fila))
     if (error) { setMsg(['mal', 'No se pudo importar. ' + motivo(error)]); return }
 
     const fotos = validas.filter(f => f.imagen)
     const cuenta = { copiada: 0, enlazada: 0 }, enlazadas = []
     if (fotos.length) {
-      const { data: ids } = await supabase.from('proyectos').select('id, mesa').in('mesa', fotos.map(f => f.fila.mesa))
-      const idDe = Object.fromEntries((ids ?? []).map(p => [p.mesa, p.id]))
+      const idDe = Object.fromEntries((importados ?? []).map(p => [p.mesa, p.id]))
       for (let k = 0; k < fotos.length; k++) {
         setProgreso({ hecho: k, total: fotos.length })
         const f = fotos[k]
@@ -162,13 +160,13 @@ export default function Proyectos() {
     const r = new FileReader(); r.onload = () => setTexto(String(r.result)); r.readAsText(f, 'utf-8'); e.target.value = ''
   }
   const alternar = async p => {
-    const { error } = await supabase.from('proyectos').update({ publicado: !p.publicado }).eq('id', p.id)
+    const { error } = await cambiarApi(`/proyectos/${p.id}`, { publicado: !p.publicado })
     if (error) setMsg(['mal', `No se pudo ${p.publicado ? 'ocultar' : 'publicar'} la mesa ${p.mesa}. ` + motivo(error)])
     cargar()
   }
   const eliminar = async p => {
     if (borrar !== p.id) { setBorrar(p.id); return }
-    const { error } = await supabase.from('proyectos').delete().eq('id', p.id)
+    const { error } = await borrarApi(`/proyectos/${p.id}`)
     setBorrar(null); setMsg(error ? ['mal', 'No se pudo eliminar. ' + motivo(error)] : ['ok', `Mesa ${p.mesa} eliminada, con sus asignaciones y evaluaciones.`]); cargar()
   }
   const subirFoto = async (p, archivo) => {
@@ -176,29 +174,23 @@ export default function Proyectos() {
     setSubiendo(p.id); setMsg(null)
     try {
       const blob = await reducirImagen(archivo)
-      const ruta = `mesa-${p.mesa}-${Date.now()}.webp`
-      const { error } = await supabase.storage.from('proyectos').upload(ruta, blob, { contentType: 'image/webp', upsert: true })
+      // La API guarda el archivo en el volumen de fotos y borra la foto anterior
+      const { error } = await pedir(`/proyectos/${p.id}/foto`, { metodo: 'PUT', binario: blob })
       if (error) throw error
-      const { data } = supabase.storage.from('proyectos').getPublicUrl(ruta)
-      const viejo = p.imagen_url?.split('/proyectos/')[1]
-      await supabase.from('proyectos').update({ imagen_url: data.publicUrl }).eq('id', p.id)
-      if (viejo) await supabase.storage.from('proyectos').remove([viejo])
       setMsg(['ok', `Foto de la mesa ${p.mesa} guardada (${Math.round(blob.size / 1024)} KB).`])
     } catch (e) { setMsg(['mal', 'No se pudo subir la foto. ' + motivo(e)]) }
     setSubiendo(null); cargar()
   }
   const quitarFoto = async p => {
     // Primero se suelta la foto del proyecto; el archivo solo se borra si eso funcionó
-    const { error } = await supabase.from('proyectos').update({ imagen_url: null }).eq('id', p.id)
+    const { error } = await borrarApi(`/proyectos/${p.id}/foto`)
     if (error) { setMsg(['mal', 'No se pudo quitar la foto. ' + motivo(error)]); return }
-    const ruta = p.imagen_url?.split('/proyectos/')[1]
-    if (ruta) await supabase.storage.from('proyectos').remove([ruta])
     setMsg(['ok', `Foto de la mesa ${p.mesa} quitada.`]); cargar()
   }
   const agregarZona = async e => {
     e.preventDefault()
     const id = nuevaZona.id.toUpperCase().trim(); if (!id) return
-    const { error } = await supabase.from('zonas').upsert({ id, nombre: nuevaZona.nombre.trim() || 'Zona ' + id, orden: zonas.find(z => z.id === id)?.orden ?? zonas.length + 1 })
+    const { error } = await poner(`/zonas/${id}`, { nombre: nuevaZona.nombre.trim() || 'Zona ' + id, orden: zonas.find(z => z.id === id)?.orden ?? zonas.length + 1 })
     if (error) setMsg(['mal', 'No se guardó la zona. ' + motivo(error)]); else { setNuevaZona({ id: '', nombre: '' }); cargar() }
   }
 

@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { URL_SITIO } from '@shared/lib/urls.js'
-import { supabase, modoDemo } from '@shared/lib/supabase.js'
+import { pedir } from '@shared/lib/api.js'
+// La app siempre trabaja contra la API propia (el modo demostración sin servidor quedó desactivado)
+const modoDemo = false
 import { RUBRICA_B } from '@shared/lib/rubrica.js'
 import MapaColiseo from '@shared/components/MapaColiseo.jsx'
 import { enColiseo, conNumero, enPlano, mesaVisible, lugarVisible, salaDeMesa } from '@shared/lib/mapa.js'
@@ -57,7 +59,7 @@ function Ingreso({ alEntrar }) {
 
   useEffect(() => {
     if (modoDemo) { setEvaluadores([{ id: 1, nombre: 'Evaluador de ejemplo' }]); return }
-    supabase.rpc('listar_evaluadores').then(({ data, error }) => {
+    pedir('/jurado/evaluadores').then(({ data, error }) => {
       if (error) setError('No se pudo cargar la lista de evaluadores. Revise su conexión y recargue la página.')
       setEvaluadores(data ?? [])
     })
@@ -67,7 +69,10 @@ function Ingreso({ alEntrar }) {
     if (pin.length < 4 || enviando) return
     setEnviando(true); setError('')
     if (modoDemo) { alEntrar('demo', elegido.nombre); return }
-    const { data, error } = await supabase.rpc('ingresar', { p_evaluador: elegido.id, p_pin: pin })
+    const r = await pedir('/jurado/ingresar', { metodo: 'POST', cuerpo: { evaluador_id: elegido.id, pin } })
+    // PIN incorrecto: la API responde 401 sin token (equivale al null de la función ingresar)
+    const error = r.error?.status === 401 ? null : r.error
+    const data = r.data?.token ?? null
     setEnviando(false)
     if (error?.message?.startsWith('bloqueado')) {
       const min = error.message.split(':')[1] || '10'
@@ -360,8 +365,8 @@ export default function Evaluar() {
     let r, data, error
     try {
       [{ data: r }, { data, error }] = await Promise.all([
-        supabase.from('rubrica').select('config').eq('id', 1).maybeSingle(),
-        supabase.rpc('mi_recorrido', { p_token: sesion.token }),
+        pedir('/rubrica').then(x => ({ data: x.data ? { config: x.data } : null })),
+        pedir('/jurado/recorrido', { token: sesion.token }),
       ])
     } catch { setSinRed(true); return }          // sin red: se queda con la copia guardada
     if (error?.message?.includes('sesion_invalida')) { guardar(K_TOKEN, null); guardar(K_GUARDADO, null); setSesion(null); return }
@@ -389,7 +394,7 @@ export default function Evaluar() {
     const quedan = []
     for (const c of pendientes) {
       let error
-      try { ({ error } = await supabase.rpc('enviar_evaluacion', { p_token: sesion.token, p_proyecto: c.proyecto, p_respuestas: c.respuestas, p_destacar: c.destacar })) }
+      try { ({ error } = await pedir('/jurado/evaluaciones', { metodo: 'POST', token: sesion.token, cuerpo: { proyecto_id: c.proyecto, respuestas: c.respuestas, destacar: c.destacar } })) }
       catch (e) { error = e }
       if (error && !error.message?.includes('proyecto_no_asignado')) quedan.push(c)
     }
@@ -425,7 +430,8 @@ export default function Evaluar() {
       setProyectos(ps => ps.map(p => p.proyecto_id === proyecto.proyecto_id ? { ...p, mi_porcentaje: pct, mis_respuestas: respuestas } : p))
       setVista({ tipo: 'listo', resultado: { mesa: proyecto.mesa, pct }, desde: proyecto }); return
     }
-    const { data, error } = await supabase.rpc('enviar_evaluacion', { p_token: sesion.token, p_proyecto: proyecto.proyecto_id, p_respuestas: respuestas, p_destacar: destacar })
+    const r = await pedir('/jurado/evaluaciones', { metodo: 'POST', token: sesion.token, cuerpo: { proyecto_id: proyecto.proyecto_id, respuestas, destacar } })
+    const { error } = r, data = r.data?.porcentaje
     if (error && (error.message?.includes('sesion_invalida'))) { setAviso('Su sesión venció. Vuelva a ingresar con su PIN; la evaluación quedó guardada.') }
     if (error && error.message?.includes('proyecto_no_asignado')) { setAviso(error.message.includes('sin_mesa') ? 'Este proyecto está en pausa: todavía no tiene mesa. Siga con otro y vuelva más tarde.' : 'Este proyecto ya no está asignado a usted.'); return }
     if (error) {
@@ -441,7 +447,7 @@ export default function Evaluar() {
 
   const salir = async (forzar = false) => {
     if (cola.length && !forzar) { setConfirmarSalida(true); return }
-    if (!modoDemo) await supabase.rpc('salir', { p_token: sesion.token })
+    if (!modoDemo) await pedir('/jurado/salir', { metodo: 'POST', token: sesion.token })
     guardar(K_TOKEN, null); guardar(K_COLA, []); guardar(K_GUARDADO, null); setCola([]); setSesion(null); setProyectos([]); setConfirmarSalida(false)
   }
 

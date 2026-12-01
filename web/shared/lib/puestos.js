@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { supabase } from './supabase.js'
+import { leer } from './api.js'
 import { fijarPuestos } from './mapa.js'
 
 // Posiciones del plano guardadas por el comité (tabla puestos_mapa, migración 013).
@@ -19,8 +19,7 @@ function publicar(nuevas) {
 }
 
 export function recargarPuestos() {
-  if (!supabase) return Promise.resolve()
-  pedido = supabase.from('puestos_mapa').select('mesa, x, y, nuevo, etiqueta').then(({ data, error }) => { if (!error) publicar(data ?? []) })
+  pedido = leer('/puestos-mapa').then(({ data, error }) => { if (!error) publicar(data ?? []) })
   return pedido
 }
 

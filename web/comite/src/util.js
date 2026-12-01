@@ -40,7 +40,7 @@ export function pinAleatorio(usados = new Set()) {
   }
 }
 
-// Mensaje legible para el comité a partir de un error de Supabase o de la red (nunca el texto crudo en inglés si se puede evitar)
+// Mensaje legible para el comité a partir de un error de la API o de la red (nunca el texto crudo en inglés si se puede evitar)
 export function motivo(e) {
   const m = (e?.message || String(e || '')).toLowerCase()
   if ((typeof navigator !== 'undefined' && navigator.onLine === false) || /failed to fetch|networkerror|load failed|network request/.test(m))
@@ -49,7 +49,7 @@ export function motivo(e) {
   if (/duplicate key|already exists/.test(m)) return 'Ya existe un registro con ese dato.'
   return 'Error del servidor: ' + (e?.message || 'desconocido') + '.'
 }
-// Primer error de varias respuestas de Supabase (o null si todas salieron bien)
+// Primer error de varias respuestas de la API (o null si todas salieron bien)
 export const primerError = (...res) => res.find(r => r?.error)?.error ?? null
 
 export const norm = s =>(s ?? '').toString().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').trim()

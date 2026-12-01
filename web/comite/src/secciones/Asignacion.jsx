@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { supabase } from '@shared/lib/supabase.js'
+import { pedir, leer, crear, cambiar as cambiarApi, poner, borrar as borrarApi } from '@shared/lib/api.js'
 import { porUbicar, salaDeMesa } from '@shared/lib/mapa.js'
 import { Paginador, Pestanas, usePaginas } from '../paginas.jsx'
 import { motivo, primerError, parsearNRCs, norm, SIN_EVALUAR } from '../util.js'
@@ -93,10 +93,10 @@ export default function Asignacion({ ir }) {
     let p, e, a, ev
     try {
       [p, e, a, ev] = await Promise.all([
-        supabase.from('proyectos').select('id, mesa, titulo, asignatura_id, zona_id, nrc, profesores, estado, asignaturas(nombre)').order('mesa'),
-        supabase.from('evaluadores').select('id, nombre, asignaturas, nrcs, cupo, minimo, laboratorio, apoyo_lab').eq('activo', true).order('nombre'),
-        supabase.from('asignaciones').select('*'),
-        supabase.from('evaluaciones').select('proyecto_id, evaluador_id'),
+        leer('/proyectos'),
+        leer('/evaluadores?activo=true'),
+        leer('/asignaciones'),
+        leer('/evaluaciones'),
       ])
     } catch (x) { setErrorCarga(motivo(x)); return }
     // Sin datos completos no se propone nada: un reparto con datos a medias podría borrar asignaciones buenas
@@ -131,13 +131,8 @@ export default function Asignacion({ ir }) {
   const guardar = async () => {
     if (!confirmar) { setConfirmar(true); return }
     setGuardando(true); setConfirmar(false)
-    const borrables = actuales.filter(a => !fijas.some(f => f.proyecto_id === a.proyecto_id && f.evaluador_id === a.evaluador_id))
-    for (const b of borrables) {
-      const { error } = await supabase.from('asignaciones').delete().match(b)
-      if (error) { setGuardando(false); setMsg(['mal', 'Se detuvo a mitad del reemplazo. ' + motivo(error) + ' Vuelve a generar y guardar la propuesta.']); cargar(); return }
-    }
-    const nuevos = prop.pares.filter(p => !fijas.some(f => f.proyecto_id === p.proyecto_id && f.evaluador_id === p.evaluador_id))
-    const { error } = await supabase.from('asignaciones').upsert(nuevos, { onConflict: 'proyecto_id,evaluador_id', ignoreDuplicates: true })
+    // Un solo paso: el procedimiento guardar_reparto borra lo no evaluado e inserta lo nuevo en una transacción
+    const { error } = await crear('/reparto', { pares: prop.pares })
     setGuardando(false)
     if (error) { setMsg(['mal', 'No se pudo guardar la asignación. ' + motivo(error)]); cargar(); return }
     setMsg(['ok', `Asignación guardada: ${prop.pares.length} evaluaciones repartidas entre ${evaluadores.length} evaluadores. Ya la ven en su recorrido.`]); cargar()

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { supabase } from '@shared/lib/supabase.js'
+import { pedir, leer, crear, cambiar as cambiarApi, poner, borrar as borrarApi } from '@shared/lib/api.js'
 import { SALAS, mesasDelPlano, lugarVisible, salaDeMesa, enPlano, porUbicar, zonaDeMesa, libreEnSala, libreEnBanca } from '@shared/lib/mapa.js'
 import { motivo, parsearNRCs, primerEnlace, AREAS, CATEGORIAS, ESTADOS } from '../util.js'
 
@@ -63,8 +63,8 @@ export default function FichaProyecto({ proyecto, lista, asig, alCerrar, alGuard
     // Visible en el sitio: los no confirmados se ocultan; al confirmarlo vuelve a verse
     if (nuevo || f.estado !== proyecto.estado) fila.publicado = f.estado !== 'no confirmado'
     const { error } = nuevo
-      ? await supabase.from('proyectos').insert(fila)
-      : await supabase.from('proyectos').update(fila).eq('id', proyecto.id)
+      ? await crear('/proyectos', fila)
+      : await cambiarApi(`/proyectos/${proyecto.id}`, fila)
     setGuardando(false)
     if (error) { setError(error.code === '23505' ? 'Ese número de mesa acaba de ocuparse. Elija otro lugar.' : 'No se guardó. ' + motivo(error)); return }
     alGuardar(nuevo ? `«${fila.titulo}» creado · ${lugarVisible(destino)}.` : `Cambios guardados en «${fila.titulo}».`)

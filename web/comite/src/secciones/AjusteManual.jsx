@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { supabase } from '@shared/lib/supabase.js'
+import { pedir, leer, crear, cambiar as cambiarApi, poner, borrar as borrarApi } from '@shared/lib/api.js'
 import { lugarVisible, mesaVisible, porUbicar } from '@shared/lib/mapa.js'
 import { Paginador, usePaginas } from '../paginas.jsx'
 import { motivo, norm } from '../util.js'
@@ -65,7 +65,7 @@ export default function AjusteManual({ proyectos, todos, evaluadores, actuales, 
   const agregar = async (p, idEv) => {
     if (!idEv) return
     setTrabajando(true)
-    const { error } = await supabase.from('asignaciones').insert({ proyecto_id: p.id, evaluador_id: Number(idEv) })
+    const { error } = await crear('/asignaciones', { proyecto_id: p.id, evaluador_id: Number(idEv) })
     setTrabajando(false)
     setMsg(error ? ['mal', 'No se pudo asignar. ' + motivo(error)] : ['ok', `${evPorId[idEv]?.nombre} ahora evalúa «${p.titulo}». No cambió nada más.`])
     recargar()
@@ -73,7 +73,7 @@ export default function AjusteManual({ proyectos, todos, evaluadores, actuales, 
   const quitar = async (p, idEv) => {
     if (quitando !== clave(p.id, idEv)) { setQuitando(clave(p.id, idEv)); return }
     setQuitando(null); setTrabajando(true)
-    const { error } = await supabase.from('asignaciones').delete().match({ proyecto_id: p.id, evaluador_id: idEv })
+    const { error } = await borrarApi(`/asignaciones/${p.id}/${idEv}`)
     setTrabajando(false)
     setMsg(error ? ['mal', 'No se pudo quitar. ' + motivo(error)] : ['ok', `${evPorId[idEv]?.nombre} ya no evalúa «${p.titulo}».`])
     recargar()
@@ -89,7 +89,7 @@ export default function AjusteManual({ proyectos, todos, evaluadores, actuales, 
     const filas = propuesta.filter(x => x.evaluador_id)
     if (!filas.length) { setPropuesta(null); return }
     setTrabajando(true)
-    const { error } = await supabase.from('asignaciones').upsert(filas, { onConflict: 'proyecto_id,evaluador_id', ignoreDuplicates: true })
+    const { error } = await crear('/asignaciones', filas)
     setTrabajando(false)
     if (error) { setMsg(['mal', 'No se guardó. ' + motivo(error)]); return }
     setMsg(['ok', `Se agregaron ${filas.length} asignaciones. Las que ya existían no cambiaron.`]); setPropuesta(null); recargar()

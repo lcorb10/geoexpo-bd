@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { supabase } from '@shared/lib/supabase.js'
+import { pedir, leer, crear, cambiar as cambiarApi, poner, borrar as borrarApi } from '@shared/lib/api.js'
 import { RUBRICA_B } from '@shared/lib/rubrica.js'
 import { motivo } from '../util.js'
 import { Pestanas } from '../paginas.jsx'
@@ -16,15 +16,15 @@ export default function Rubrica() {
   const [pestana, setPestana] = useState('reglas')
 
   const cargar = () => {
-    supabase.from('rubrica').select('config').eq('id', 1).maybeSingle().then(({ data, error }) => {
+    leer('/rubrica').then(({ data, error }) => {
       if (error) { setError(motivo(error)); return }
       setError(null)
-      const c = data?.config
+      const c = data
       const esEscala = c?.criterios?.every(x => Array.isArray(x.niveles))
       setAnterior(!esEscala)
       setCfg(esEscala ? c : { ...RUBRICA_B, minimo_evaluaciones: c?.minimo_evaluaciones ?? RUBRICA_B.minimo_evaluaciones })
     }, e => setError(motivo(e)))
-    supabase.from('evaluaciones').select('id', { count: 'exact', head: true }).then(({ count }) => setHay((count ?? 0) > 0))
+    leer('/evaluaciones').then(({ data }) => setHay((data?.length ?? 0) > 0))
   }
   useEffect(cargar, [])
 
@@ -44,7 +44,7 @@ export default function Rubrica() {
   const guardar = async () => {
     setGuardando(true)
     const limpio = { ...cfg, criterios: cfg.criterios.map(c => ({ ...c, nombre: c.nombre.trim(), niveles: c.niveles.map(d => d.trim()) })) }
-    const { error } = await supabase.from('rubrica').update({ config: limpio, editada: new Date().toISOString() }).eq('id', 1)
+    const { error } = await poner('/rubrica', limpio)
     setGuardando(false)
     setMsg(error ? ['mal', 'No se pudo guardar la rúbrica. ' + motivo(error)] : ['ok', 'Rúbrica guardada. Los evaluadores la verán al abrir su próxima mesa.'])
   }
