@@ -40,7 +40,7 @@ services:
       PGDATABASE: ${DB_NOMBRE:-geoexpo}
       PGUSER: ${DB_USUARIO:-geoexpo}
       PGPASSWORD: ${DB_CLAVE:-geoexpo-local}
-      JWT_SECRETO: ${JWT_SECRETO:-cambie-este-secreto}
+      JWT_SECRETO: ${JWT_SECRETO:-geoexpo-local-solo-desarrollo-cambiar-en-produccion}
       FOTOS_DIR: /datos/fotos
       PORT: 3000
     ports:

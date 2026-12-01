@@ -14,13 +14,23 @@ import { publico, jurado } from './rutas/publico.js'
 import { comite, FOTOS_DIR } from './rutas/comite.js'
 import { openapi } from './openapi.js'
 import { inicializarSiHaceFalta } from './inicializar.js'
+import { cabeceras, limiteDeIntentos } from './seguridad.js'
 
 const PUERTO = Number(process.env.PORT || 3000)
 const WEB_DIR = process.env.WEB_DIR || join(process.cwd(), 'web')
 
 const app = express()
 app.disable('x-powered-by')
+// Detrás del proxy de Render la IP real viene en X-Forwarded-For (un salto). Sin proxy (local) no se confía en
+// esa cabecera: si no, cualquiera la falsearía para saltarse el límite de intentos.
+app.set('trust proxy', Number(process.env.PROXIES_DE_CONFIANZA ?? 0))
+app.use(cabeceras)
 app.use(express.json({ limit: '1mb' }))
+
+// Límite de intentos fallidos por IP. El del jurado es más alto: en la feria muchos profesores
+// comparten la misma red wifi (misma IP pública).
+app.use('/api/auth/login', limiteDeIntentos({ maximo: 10, ventanaMin: 15, nombre: 'ingreso del comité' }))
+app.use('/api/jurado/ingresar', limiteDeIntentos({ maximo: 30, ventanaMin: 15, nombre: 'ingreso del jurado' }))
 
 // API
 app.use('/api', publico)

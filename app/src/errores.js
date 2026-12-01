@@ -26,7 +26,8 @@ export function manejarError(err, req, res, _next) {
   if (err.code) {
     let estado = POR_CODIGO[err.code] ?? (err.code.startsWith('22') ? 400 : err.code.startsWith('23') ? 409 : null)
     if (/bloqueado:/.test(err.message)) estado = 423
-    if (estado) return res.status(estado).json({ error: err.message, codigo: err.code, detalle: err.detail })
+    // Se devuelve el mensaje (las reglas de negocio lo traen legible), pero no err.detail, que expone valores y estructura
+    if (estado) return res.status(estado).json({ error: err.message, codigo: err.code })
   }
   console.error(err)
   res.status(500).json({ error: 'Error interno del servidor' })

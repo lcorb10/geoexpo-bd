@@ -5,7 +5,12 @@
 import jwt from 'jsonwebtoken'
 import { ErrorHttp } from './errores.js'
 
-const SECRETO = process.env.JWT_SECRETO || 'cambiar-este-secreto-en-produccion'
+// En producción el secreto es obligatorio y largo: con un valor conocido cualquiera podría fabricar tokens del comité
+const SECRETO = process.env.JWT_SECRETO || (process.env.NODE_ENV === 'production' ? null : 'solo-para-desarrollo-local')
+if (!SECRETO || SECRETO.length < 24) {
+  console.error('Falta JWT_SECRETO (mínimo 24 caracteres). La API no arranca sin él en producción.')
+  process.exit(1)
+}
 const DURACION = '12h'
 
 export const firmar = usuario => jwt.sign({ sub: usuario.id, email: usuario.email, nombre: usuario.nombre }, SECRETO, { expiresIn: DURACION })

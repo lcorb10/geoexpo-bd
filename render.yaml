@@ -31,6 +31,8 @@ services:
         value: "true"
       - key: PORT
         value: "3000"
+      - key: PROXIES_DE_CONFIANZA      # Render pone un proxy delante: la IP real viene en X-Forwarded-For
+        value: "1"
 
 databases:
   - name: geoexpo-db
