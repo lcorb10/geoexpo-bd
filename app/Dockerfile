@@ -16,6 +16,8 @@ ENV NODE_ENV=production
 COPY app/package.json app/package-lock.json ./
 RUN npm ci --omit=dev --no-audit --no-fund
 COPY app/src ./src
+# Scripts SQL: solo se usan si INICIALIZAR_BD=true (bases administradas sin scripts de arranque)
+COPY sql ./sql
 COPY --from=web /web/dist ./web
 # Carpeta del volumen de fotos, con permisos para el usuario sin privilegios
 RUN mkdir -p /datos/fotos && chown -R node:node /datos

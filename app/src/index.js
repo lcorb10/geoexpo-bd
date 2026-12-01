@@ -13,6 +13,7 @@ import { manejarError } from './errores.js'
 import { publico, jurado } from './rutas/publico.js'
 import { comite, FOTOS_DIR } from './rutas/comite.js'
 import { openapi } from './openapi.js'
+import { inicializarSiHaceFalta } from './inicializar.js'
 
 const PUERTO = Number(process.env.PORT || 3000)
 const WEB_DIR = process.env.WEB_DIR || join(process.cwd(), 'web')
@@ -46,4 +47,5 @@ for (const [ruta, carpeta] of [['/jurado', 'jurado'], ['/comite', 'comite'], ['/
 app.use(manejarError)
 
 await esperarBase()
+await inicializarSiHaceFalta(process.env.SQL_DIR || join(process.cwd(), 'sql'))
 app.listen(PUERTO, () => console.log(`GeoExpo BD escuchando en el puerto ${PUERTO} · API /api · Swagger /docs`))

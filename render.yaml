@@ -1,0 +1,42 @@
+# Blueprint de Render: la misma arquitectura de docker-compose en la nube.
+#   geoexpo-bd  → contenedor de la app (app/Dockerfile): API REST + Swagger + las 3 apps web
+#   geoexpo-db  → PostgreSQL administrado, alcanzable solo por la red privada de Render
+# La primera vez la app carga sql/01…06 (INICIALIZAR_BD=true) porque Render no corre scripts de arranque.
+# Plan gratis: la app se duerme tras 15 min sin uso y la base gratis vence a los 30 días.
+
+services:
+  - type: web
+    name: geoexpo-bd
+    runtime: docker
+    plan: free
+    region: virginia
+    dockerfilePath: ./app/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/salud
+    autoDeploy: true
+    envVars:
+      - key: PGHOST
+        fromDatabase: { name: geoexpo-db, property: host }
+      - key: PGPORT
+        fromDatabase: { name: geoexpo-db, property: port }
+      - key: PGDATABASE
+        fromDatabase: { name: geoexpo-db, property: database }
+      - key: PGUSER
+        fromDatabase: { name: geoexpo-db, property: user }
+      - key: PGPASSWORD
+        fromDatabase: { name: geoexpo-db, property: password }
+      - key: JWT_SECRETO
+        generateValue: true
+      - key: INICIALIZAR_BD
+        value: "true"
+      - key: PORT
+        value: "3000"
+
+databases:
+  - name: geoexpo-db
+    plan: free
+    region: virginia
+    databaseName: geoexpo
+    user: geoexpo
+    postgresMajorVersion: "17"
+    ipAllowList: []          # sin acceso desde internet: solo la app por la red privada

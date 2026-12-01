@@ -12,6 +12,8 @@ export const pool = new pg.Pool({
   user: process.env.PGUSER || 'geoexpo',
   password: process.env.PGPASSWORD,
   max: 10,
+  // Conexión externa con SSL si se pide (PGSSL=true); dentro de Docker o la red privada de Render no hace falta
+  ssl: process.env.PGSSL === 'true' ? { rejectUnauthorized: false } : undefined,
 })
 
 // Consulta simple: devuelve las filas
