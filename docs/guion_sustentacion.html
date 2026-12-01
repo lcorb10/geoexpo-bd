@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guion de la sustentación · GeoExpo BD</title>
+<style>
+  @page { size: letter; margin: 2cm 2.2cm 2cm 2.2cm; }
+  body { font-family: Cambria, Georgia, serif; font-size: 11pt; line-height: 1.42; color: #000; }
+  h1 { font-size: 20pt; margin: 0 0 4pt; }
+  .sub { font-size: 10.5pt; margin: 0 0 14pt; color: #333; }
+  h2 { font-size: 13.5pt; margin: 18pt 0 2pt; border-bottom: 1.2pt solid #000; padding-bottom: 2pt; page-break-after: avoid; }
+  .meta { font-size: 9.5pt; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 8pt; color: #333; }
+  h3 { font-size: 11pt; margin: 12pt 0 4pt; page-break-after: avoid; }
+  p { margin: 0 0 7pt; text-align: justify; }
+  .dice { border-left: 2.2pt solid #000; padding: 2pt 0 2pt 10pt; margin: 6pt 0 8pt; }
+  .dice p { margin-bottom: 6pt; }
+  .quien { font-weight: bold; font-size: 10pt; letter-spacing: .03em; display: block; margin-bottom: 3pt; }
+  .accion { border: .8pt dashed #555; padding: 5pt 9pt; margin: 6pt 0 8pt; font-size: 9.8pt; page-break-inside: avoid; }
+  .accion b { letter-spacing: .03em; }
+  .accion ol, .accion ul { margin: 3pt 0 0 14pt; padding: 0; }
+  code { font-family: Consolas, monospace; font-size: 9pt; }
+  table { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 6pt 0 10pt; }
+  th, td { text-align: left; padding: 3pt 6pt; vertical-align: top; }
+  thead th { border-top: 1.3pt solid #000; border-bottom: .7pt solid #000; }
+  tbody tr:last-child td { border-bottom: 1.3pt solid #000; }
+  .salto { page-break-before: always; }
+  .pie { font-size: 9pt; color: #333; margin-top: 10pt; }
+  li { margin-bottom: 2pt; }
+</style>
+</head>
+<body>
+
+<h1>Guion de la sustentación</h1>
+<p class="sub">GeoExpo BD · Proyecto Final de Bases de Datos · Universidad del Norte · 18 minutos más 2 de margen</p>
+
+<table>
+  <thead><tr><th>Momento</th><th>Quién</th><th>Tiempo</th><th>Apoyo en pantalla</th></tr></thead>
+  <tbody>
+    <tr><td>1. Problema y alcance</td><td>Persona 1</td><td>2 min</td><td>Sitio público</td></tr>
+    <tr><td>2. Modelo de datos</td><td>Persona 2</td><td>3 min</td><td>Diagrama ER</td></tr>
+    <tr><td>3. Arquitectura y contenedores</td><td>Persona 3</td><td>3 min</td><td>Diagrama de arquitectura y terminal</td></tr>
+    <tr><td>4. Funciones, procedimientos, vistas y triggers</td><td>Persona 4</td><td>4 min</td><td>DBeaver o psql</td></tr>
+    <tr><td>5. Demo en vivo de la API</td><td>Persona 5 habla, Persona 6 maneja el teclado</td><td>4 min</td><td>Swagger, app del jurado, DBeaver y panel</td></tr>
+    <tr><td>6. Conclusiones y lecciones</td><td>Persona 6</td><td>2 min</td><td>Diapositiva de cierre</td></tr>
+  </tbody>
+</table>
+
+<h3>Antes de entrar, 10 minutos antes</h3>
+<div class="accion">
+  <ol>
+    <li>Entrar al PC por Chrome Remote Desktop y abrir <code>https://geoexpo-bd.onrender.com</code> para despertar la app. Tarda cerca de un minuto.</li>
+    <li>Dejar abiertas cuatro pestañas. Swagger en <code>/docs</code>, el panel en <code>/comite/</code> con la sesión iniciada, el jurado en <code>/jurado/</code> en modo celular con F12, y el sitio.</li>
+    <li>Abrir DBeaver con la conexión GeoExpo BD Render y dejar a la vista la tabla <code>proyectos</code>.</li>
+    <li>Tener abiertos <code>docs/diagrama_er.png</code> y <code>docs/arquitectura.png</code>.</li>
+    <li>Si algo no responde, correr <code>node herramientas/ensayo-demo.mjs https://geoexpo-bd.onrender.com</code>. Si todo sale OK, la demo está lista.</li>
+  </ol>
+</div>
+
+<h2>Momento 1 · Problema y alcance</h2>
+<p class="meta">Persona 1 · 2 minutos</p>
+<div class="accion"><b>En pantalla</b> el sitio público de GeoExpo.</div>
+<div class="dice">
+  <span class="quien">Persona 1 dice</span>
+  <p>Buenas tardes. Nuestro proyecto se llama GeoExpo BD y nace de un problema real. GeoExpo es la feria de proyectos de física y geología de la universidad. En la última edición expusieron más de ciento cincuenta grupos en el coliseo y en tres laboratorios, y unos veinte profesores tenían que calificarlos.</p>
+  <p>Hasta ahora todo se hacía en papel y eso traía tres problemas. El primero era repartir las mesas sin que un profesor terminara calificando a sus propios estudiantes y sin pasarse del tiempo que cada uno tenía. El segundo era juntar las planillas a tiempo. Y el tercero era promediar las notas a mano para elegir a los ganadores, con errores y demoras.</p>
+  <p>Lo que construimos es una plataforma donde el comité organizador registra proyectos y evaluadores y genera el reparto de mesas. Cada profesor entra desde el celular con un PIN, ve su recorrido y envía la calificación. Y el sistema calcula los resultados, elige a los ganadores y guarda un registro de cada cambio.</p>
+  <p>Partimos de una versión que se usó en la feria, pero dependía de un servicio externo y tenía las reglas del negocio en el navegador. Para este curso la rehicimos con una base de datos PostgreSQL propia y normalizada, con toda la lógica dentro del motor, una API REST y contenedores Docker. Todos los datos que van a ver son inventados.</p>
+  <p>Persona 2 les va a mostrar cómo quedó el modelo de datos.</p>
+</div>
+
+<h2>Momento 2 · Modelo de datos</h2>
+<p class="meta">Persona 2 · 3 minutos</p>
+<div class="accion"><b>En pantalla</b> <code>docs/diagrama_er.png</code>. Señalar proyectos, evaluadores, asignaciones, evaluaciones y notas.</div>
+<div class="dice">
+  <span class="quien">Persona 2 dice</span>
+  <p>Este es el diagrama entidad relación. Tiene veintidós tablas y está en tercera forma normal. En el centro está proyectos, a la izquierda están los evaluadores con sus cursos y asignaturas, y a la derecha está todo lo de la evaluación, que son asignaciones, evaluaciones, notas y la rúbrica con sus criterios y niveles.</p>
+  <p>La versión de la feria tenía doce tablas, y casi todo el cambio vino de normalizar. Por ejemplo, los integrantes de un proyecto estaban escritos en un solo texto separado por comas, y eso ni siquiera cumple la primera forma normal. Ahora cada estudiante es una fila de la tabla integrantes. Lo mismo pasaba con los profesores de cada proyecto, los NRC, las asignaturas que dicta cada profesor y la rúbrica, que era un documento JSON. Todo eso pasó a tablas propias con sus llaves foráneas.</p>
+  <p>Hay tres decisiones que queremos resaltar. La primera es que evaluaciones tiene una llave foránea compuesta hacia asignaciones. Eso significa que la base no deja guardar la nota de un proyecto que no le fue asignado a ese profesor.</p>
+  <p>La segunda es el porcentaje de cada evaluación. En teoría es un dato derivado de las notas y no debería guardarse. Lo guardamos para ordenar los resultados rápido, pero con una regla clara, que es que solo lo escribe un trigger y la aplicación nunca lo toca. Así nunca se contradice con las notas.</p>
+  <p>La tercera es la asignatura del proyecto, que se puede deducir del NRC. La conservamos porque los colegios invitados no tienen NRC, y cuando sí hay NRC un trigger copia la asignatura del curso para que no se contradigan.</p>
+  <p>El detalle de cada columna está en el diccionario de datos del repositorio. Ahora Persona 3 les cuenta cómo está desplegado todo esto.</p>
+</div>
+
+<h2>Momento 3 · Arquitectura y contenedores</h2>
+<p class="meta">Persona 3 · 3 minutos</p>
+<div class="accion"><b>En pantalla</b> <code>docs/arquitectura.png</code>, después <code>docker-compose.yml</code> y una terminal con <code>docker compose ps</code>.</div>
+<div class="dice">
+  <span class="quien">Persona 3 dice</span>
+  <p>La arquitectura sigue la que pide el enunciado. Hay dos contenedores orquestados con docker compose y unidos por una red interna de Docker.</p>
+  <p>El primero es el contenedor de la base de datos, con PostgreSQL diecisiete. Ahí vive el modelo y toda la lógica programable. La primera vez que arranca carga solo los seis scripts de la carpeta sql, que son el esquema, las funciones, los procedimientos, las vistas, los triggers y los datos de prueba.</p>
+  <p>El segundo es el contenedor de la aplicación, con Node y Express. Expone la API REST, la documentación en Swagger y además sirve las tres aplicaciones web, que son el sitio público, la app del jurado y el panel del comité.</p>
+  <p>Lo importante es cómo se comunican. El navegador solo habla con la aplicación por el puerto ocho mil ochenta y nunca toca la base. La aplicación llega a la base usando el nombre del servicio, que es db, porque Docker resuelve ese nombre dentro de la red interna.</p>
+  <p>Los datos quedan en un volumen persistente que se llama pgdata, y las fotos de los proyectos en otro volumen. Si apagamos y volvemos a crear los contenedores, los datos siguen ahí. Eso lo probamos.</p>
+  <p>Además lo publicamos en Render con la misma imagen de Docker. La base en la nube no acepta conexiones desde internet, salvo desde el computador de la demo.</p>
+  <p>Persona 4 les va a mostrar la lógica que vive dentro de la base.</p>
+</div>
+
+<h2>Momento 4 · Funciones, procedimientos, vistas y triggers</h2>
+<p class="meta">Persona 4 · 4 minutos</p>
+<div class="accion"><b>En pantalla</b> DBeaver o psql. Mostrar en este orden
+  <ol>
+    <li>La función <code>enviar_evaluacion</code> en la carpeta Functions.</li>
+    <li><code>select * from ranking_general limit 5;</code></li>
+    <li><code>select es_propio(1, 1);</code> que devuelve true.</li>
+    <li>Los triggers de la tabla <code>asignaciones</code>.</li>
+  </ol>
+</div>
+<div class="dice">
+  <span class="quien">Persona 4 dice</span>
+  <p>La decisión más importante del proyecto fue poner las reglas del negocio dentro de la base de datos. Así ninguna aplicación se las puede saltar, ni la API, ni el navegador, ni alguien que llame directo con Postman.</p>
+  <p>Tenemos trece funciones. Les muestro enviar evaluación, que es la que usa el jurado. Recibe el token de la sesión, revisa que el proyecto sí le fue asignado a ese profesor y que vengan las cuatro notas entre uno y cinco. Si algo no cumple, la base rechaza la evaluación completa.</p>
+  <p>Tenemos cuatro procedimientos almacenados y todos manejan transacciones. El más importante es guardar reparto. Antes el reparto se guardaba con muchas llamadas desde el navegador y si una fallaba a la mitad quedaba incompleto. Ahora el procedimiento borra las asignaciones que no tienen nota e inserta las nuevas en una sola transacción. Si una sola pareja incumple una regla, no se guarda nada. Los otros tres son finalizar resultados, que elige a los tres ganadores, guardar proyecto, que guarda el proyecto con sus integrantes y profesores juntos, y guardar rúbrica.</p>
+  <p>Tenemos cuatro vistas. Esta es ranking general, que ordena los proyectos elegibles por promedio con sus desempates. La vista resultados combina proyectos, asignaturas, integrantes, profesores y evaluaciones en una sola consulta.</p>
+  <p>Y tenemos seis tipos de triggers. Les muestro el de validación de asignaciones. Antes de insertar revisa que el proyecto no sea de un colegio invitado, que tenga mesa, que el profesor esté activo y no se pase de su cupo, y sobre todo que no sea su propio estudiante. Para eso usa la función es propio. Si la llamo con el proyecto uno y la profesora uno, devuelve verdadero porque ella dicta el curso de ese proyecto.</p>
+  <p>Los otros triggers hacen la auditoría de cada cambio, recalculan el porcentaje cuando llegan notas, actualizan las fechas, completan la asignatura según el NRC y cierran las sesiones cuando cambia un PIN.</p>
+  <p>Ahora Persona 5 les muestra todo esto funcionando en vivo.</p>
+</div>
+
+<h2 class="salto">Momento 5 · Demo en vivo de la API</h2>
+<p class="meta">Persona 5 habla · Persona 6 maneja el teclado · 4 minutos</p>
+<div class="dice">
+  <span class="quien">Persona 5 dice</span>
+  <p>Esta es la API documentada con Swagger. Todo lo que hace la página pasa por aquí. Primero iniciamos sesión como el comité y copiamos el token que nos devuelve.</p>
+</div>
+<div class="accion"><b>Paso 1</b> <code>POST /api/auth/login</code> con el ejemplo. Copiar el token y pegarlo en Authorize, en la casilla comite.</div>
+<div class="dice">
+  <p>Ahora hacemos un CRUD completo con un proyecto. Lo creamos, le cambiamos el título, lo leemos y lo borramos. Fíjense que al crearlo ya vuelve con sus integrantes y su profesor unidos, porque la respuesta sale de la vista de proyectos.</p>
+</div>
+<div class="accion"><b>Paso 2</b> <code>POST /api/proyectos</code> con el ejemplo de la mesa 40, después <code>PATCH</code> con un título nuevo, <code>GET</code> y <code>DELETE</code>.</div>
+<div class="dice">
+  <p>Ahora intentamos algo prohibido. Le asignamos a la profesora Andrea un proyecto de su propio curso. La base lo rechaza con un error cuatrocientos veintidós y el mensaje lo escribió el trigger, no la API.</p>
+</div>
+<div class="accion"><b>Paso 3</b> <code>POST /api/asignaciones</code> con <code>{"proyecto_id": 1, "evaluador_id": 1}</code></div>
+<div class="dice">
+  <p>Ahora mandamos un reparto con dos parejas, una válida y una inválida. Como el procedimiento trabaja en una transacción, falla completo. Al consultar las asignaciones vemos que no cambió nada, ni siquiera la pareja válida.</p>
+</div>
+<div class="accion"><b>Paso 4</b> <code>POST /api/reparto</code> con <code>{"pares":[{"proyecto_id":6,"evaluador_id":5},{"proyecto_id":1,"evaluador_id":1}]}</code> y después <code>GET /api/asignaciones</code>.</div>
+<div class="dice">
+  <p>Ahora vamos al celular de un profesor. Entra Elena con su PIN, ve su recorrido y califica un proyecto. En cuanto envía, la base calcula el porcentaje.</p>
+</div>
+<div class="accion"><b>Paso 5</b> En la pestaña del jurado elegir Elena Márquez Torres, PIN <code>1234</code>, calificar un proyecto pendiente y enviar.</div>
+<div class="dice">
+  <p>Y aquí está esa misma evaluación vista directo en la base. En DBeaver refrescamos y aparece la nota con su porcentaje. En la tabla de auditoría queda quién la hizo, con el valor de antes y el de después.</p>
+</div>
+<div class="accion"><b>Paso 6</b> En DBeaver abrir <code>evaluaciones</code> y <code>auditoria</code> y refrescar con F5. Como respaldo, <code>GET /api/auditoria?tabla=evaluaciones&amp;limite=3</code></div>
+<div class="dice">
+  <p>Para terminar, en el panel del comité calculamos a los ganadores. Este botón llama al procedimiento finalizar resultados, que toma los tres mejores promedios de toda la feria.</p>
+</div>
+<div class="accion"><b>Paso 7</b> En el panel ir a Resultados y pulsar Calcular top 3. Cerrar mostrando el sitio público.</div>
+<div class="accion"><b>Si algo falla en vivo</b> correr <code>node herramientas/ensayo-demo.mjs https://geoexpo-bd.onrender.com</code> en la terminal. Hace todos los pasos y muestra OK en cada uno.</div>
+
+<h2>Momento 6 · Conclusiones y lecciones aprendidas</h2>
+<p class="meta">Persona 6 · 2 minutos</p>
+<div class="dice">
+  <span class="quien">Persona 6 dice</span>
+  <p>Para cerrar queremos compartir tres lecciones.</p>
+  <p>La primera es que poner las reglas en la base de datos fue la decisión con más impacto. Antes el reparto podía quedar a medias y las reglas dependían de que el navegador las cumpliera. Ahora un procedimiento garantiza que se guarda todo o nada, y un trigger hace cumplir la regla de no evaluar a los propios estudiantes, venga el cambio de donde venga.</p>
+  <p>La segunda es que normalizar no fue solo un requisito. Al separar los profesores y los NRC en sus propias tablas aparecieron relaciones que el texto escondía, y gracias a eso esa regla ahora es exacta.</p>
+  <p>La tercera es que Docker nos permitió que cualquiera levante todo el sistema con un solo comando y con datos listos para probar, y que lo mismo corra en la nube sin cambios.</p>
+  <p>Como trabajo futuro nos queda usar un usuario de base de datos con permisos mínimos para la aplicación y agregar pruebas automáticas.</p>
+  <p>Muchas gracias. Quedamos atentos a sus preguntas.</p>
+</div>
+
+<h2>Preguntas probables y quién responde</h2>
+<table>
+  <thead><tr><th>Pregunta</th><th>Responde</th><th>Idea de la respuesta</th></tr></thead>
+  <tbody>
+    <tr><td>¿Por qué está en tercera forma normal?</td><td>Persona 2</td><td>Cada columna guarda un solo valor y ningún atributo depende de otro que no sea la llave. Ejemplo de los integrantes.</td></tr>
+    <tr><td>¿No es redundante guardar el porcentaje?</td><td>Persona 2</td><td>Sí, es derivado. Se guarda para ordenar rápido y solo lo escribe un trigger.</td></tr>
+    <tr><td>¿Cómo se comunican los contenedores?</td><td>Persona 3</td><td>Por la red interna de Docker, la app usa db como nombre de host.</td></tr>
+    <tr><td>¿Qué pasa si borro el contenedor de la base?</td><td>Persona 3</td><td>Los datos viven en el volumen pgdata, solo se pierden con <code style="white-space:nowrap">docker compose down -v</code>.</td></tr>
+    <tr><td>¿Diferencia entre función y procedimiento aquí?</td><td>Persona 4</td><td>La función devuelve un valor dentro de la transacción de quien la llama. El procedimiento hace commit por dentro y se llama con call.</td></tr>
+    <tr><td>¿Qué pasa si el reparto falla a la mitad?</td><td>Persona 4</td><td>Nada queda a medias, la transacción revierte todo.</td></tr>
+    <tr><td>¿Por qué el trigger del porcentaje es por sentencia?</td><td>Persona 4</td><td>Una evaluación trae cuatro notas. Así recalcula una vez y no cuatro.</td></tr>
+    <tr><td>¿El cliente puede tocar la base?</td><td>Persona 5</td><td>No. Solo la app la alcanza, y la de la nube solo acepta al PC de la demo.</td></tr>
+    <tr><td>¿Cómo evitan la inyección SQL?</td><td>Persona 5</td><td>Todas las consultas van con parámetros.</td></tr>
+    <tr><td>¿Por qué no usaron NoSQL?</td><td>Persona 6</td><td>Era opcional y los datos son muy relacionales. La auditoría usa JSONB de PostgreSQL.</td></tr>
+  </tbody>
+</table>
+<p class="pie">Credenciales de prueba. Comité admin@geoexpo.local con clave GeoExpo2026! · Jurado cualquier evaluador con PIN 1234.</p>
+
+</body>
+</html>
