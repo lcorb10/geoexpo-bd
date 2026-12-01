@@ -59,7 +59,27 @@ En local, la base escucha **solo en este computador** (`127.0.0.1:5432`), para p
 
 En DBeaver: Nueva conexión → PostgreSQL → esos datos → Probar conexión (la primera vez ofrece descargar el driver). Las tablas están en `geoexpo → Schemas → public`; las funciones, procedimientos y vistas, en sus carpetas. Lo que se cambie a mano pasa por los mismos triggers: por ejemplo, insertar en `asignaciones` una pareja inválida es rechazado.
 
-La base de Render no acepta conexiones desde internet. Para abrirla desde un editor hay que agregar la IP propia en el panel de Render (Database → Networking → Access Control) y usar la «External Database URL» con SSL. **Esa IP nunca se escribe en el repositorio.**
+**Base de Render.** Está cerrada a internet, salvo para la IP del computador de la demo. Para (re)abrirla solo a la IP actual, con el Render CLI con sesión iniciada (`render login`):
+
+```bash
+node herramientas/permitir-mi-ip-render.mjs            # permite solo la IP pública actual de este PC
+node herramientas/permitir-mi-ip-render.mjs --cerrar   # la vuelve a cerrar
+```
+
+La IP se consulta en el momento y **nunca se escribe en el repositorio**. En DBeaver: host `dpg-dc78tvbrjlhs7398qgm0-a.virginia-postgres.render.com`, puerto `5432`, base y usuario `geoexpo`, SSL `require`; la contraseña se copia del panel de Render (geoexpo-db → Connect). Lo que se cambie en https://geoexpo-bd.onrender.com se ve ahí al refrescar (F5), y al revés.
+
+## Ensayo de la demo
+
+```bash
+node herramientas/ensayo-demo.mjs                                   # contra local
+node herramientas/ensayo-demo.mjs https://geoexpo-bd.onrender.com   # contra Render
+```
+
+Recorre los pasos de la demo (login, CRUD, trigger que rechaza, rollback del reparto, jurado, auditoría, ganadores, sitio) y no deja cambios. Sirve como plan B si algo falla en vivo.
+
+## Desplegar en Render
+
+El servicio quedó sin el webhook de GitHub, así que un push no despliega solo. Para publicar el último commit: `render deploys create srv-dc78uhbrjlhs7398sg00 --wait`. (O conectar GitHub en el panel: servicio → Settings → Build & Deploy.)
 
 ## Arquitectura
 

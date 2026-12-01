@@ -41,4 +41,5 @@ databases:
     databaseName: geoexpo
     user: geoexpo
     postgresMajorVersion: "17"
-    ipAllowList: []          # sin acceso desde internet: solo la app por la red privada
+    ipAllowList: []          # cerrada a internet. La IP del PC de la demo se agrega aparte con
+                             # herramientas/permitir-mi-ip-render.mjs (nunca en este archivo)

@@ -84,12 +84,9 @@ En Swagger (`/docs`):
 7. **Procedimiento de resultados.** En el panel → Resultados → «Calcular top 3», o en Swagger `POST /api/resultados/finalizar`, que devuelve los 3 ganadores.
 8. Cerrar mostrando el sitio público con los proyectos.
 
-Si algo falla en vivo, el plan B es correr los mismos pasos con `curl` (abajo) o mostrar las capturas de `docs/`.
+Para mostrar la base en vivo: abrir DBeaver (conexión «GeoExpo BD (Docker local)» o «GeoExpo BD (Render, en línea)»), cambiar algo en la página y refrescar la tabla con F5: el cambio aparece, y en `auditoria` queda quién lo hizo.
 
-```bash
-B=http://localhost:8080/api
-curl -s -X POST $B/auth/login -H "Content-Type: application/json" -d "{\"email\":\"admin@geoexpo.local\",\"clave\":\"GeoExpo2026!\"}"
-```
+Plan B si algo falla en vivo: `node herramientas/ensayo-demo.mjs` (o con la URL de Render) recorre todos estos pasos en la terminal y dice OK o FALLA en cada uno.
 
 ## 6. Conclusiones y lecciones aprendidas · 2 min
 
