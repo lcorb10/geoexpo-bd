@@ -2,7 +2,7 @@
 
 Entrega: **miércoles 2 de diciembre de 2026, en la tarde**. Universidad del Norte.
 
-Equipo, por apellido: Valerie Angulo, Sahory Blanco, Sebastián Corbacho, Juan Díaz, Cristian Viloria.
+Equipo, por apellido: Valerie Angulo, Sahory Blanco, Sebastián Corbacho, Juan Díaz, Mateo Gómez, Cristian Viloria.
 
 ## Decisiones tomadas (1 de diciembre)
 - Proyecto nuevo, separado de la feria: no se usa la Supabase ni el Vercel de GeoExpo. Todo corre **local en Docker**.

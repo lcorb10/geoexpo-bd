@@ -174,11 +174,13 @@ parrafo('PROYECTO FINAL', alin=WD_ALIGN_PARAGRAPH.CENTER, tam=24, despues=10)
 parrafo('GeoExpo BD: plataforma de evaluación de la feria GeoExpo con PostgreSQL, API REST y contenedores Docker',
         alin=WD_ALIGN_PARAGRAPH.CENTER, tam=13, despues=70)
 parrafo('Integrantes', alin=WD_ALIGN_PARAGRAPH.CENTER, tam=11, negrita=True, despues=2)
-for n in ('Valerie Angulo', 'Sahory Blanco', 'Sebastián Corbacho Bris', 'Juan Díaz', 'Cristian Viloria'):
+for n in ('Valerie Angulo', 'Sahory Blanco', 'Sebastián Corbacho Bris', 'Juan Díaz', 'Mateo Gómez', 'Cristian Viloria'):
     parrafo(n, alin=WD_ALIGN_PARAGRAPH.CENTER, tam=10.5, despues=0)
 parrafo('', despues=18)
 parrafo('Repositorio', alin=WD_ALIGN_PARAGRAPH.CENTER, tam=11, negrita=True, despues=2)
-parrafo('github.com/lcorb10/geoexpo-bd', alin=WD_ALIGN_PARAGRAPH.CENTER, tam=10.5, despues=90)
+parrafo('github.com/lcorb10/geoexpo-bd', alin=WD_ALIGN_PARAGRAPH.CENTER, tam=10.5, despues=10)
+parrafo('Aplicación en línea', alin=WD_ALIGN_PARAGRAPH.CENTER, tam=11, negrita=True, despues=2)
+parrafo('geoexpo-bd.onrender.com', alin=WD_ALIGN_PARAGRAPH.CENTER, tam=10.5, despues=60)
 parrafo('Barranquilla, Colombia', alin=WD_ALIGN_PARAGRAPH.CENTER, tam=10.5, despues=0)
 parrafo('Diciembre de 2026', alin=WD_ALIGN_PARAGRAPH.CENTER, tam=10.5, despues=0)
 doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)

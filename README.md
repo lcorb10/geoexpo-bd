@@ -4,7 +4,7 @@ Proyecto Final de Bases de Datos · Universidad del Norte · 2026-30
 
 Plataforma para evaluar los proyectos de la feria de física y geología **GeoExpo**. El comité registra proyectos y evaluadores, reparte las mesas, los profesores califican desde el celular con un PIN y el sistema calcula los resultados y los ganadores. Está construida sobre una base **PostgreSQL** con su lógica de negocio adentro (funciones, procedimientos, vistas y triggers), una **API REST** propia y **Docker**.
 
-**Equipo:** Valerie Angulo · Sahory Blanco · Sebastián Corbacho · Juan Díaz · Cristian Viloria
+**Equipo:** Valerie Angulo · Sahory Blanco · Sebastián Corbacho · Juan Díaz · Mateo Gómez · Cristian Viloria
 
 ## Cómo levantarlo
 
@@ -40,11 +40,32 @@ docker compose down -v                                # apagar y BORRAR los dato
 
 Para cambiar contraseñas, puerto o secreto del JWT, copie `.env.example` como `.env`.
 
+## En la web
+
+Publicado en Render: **https://geoexpo-bd.onrender.com** (sitio en `/`, jurado en `/jurado/`, comité en `/comite/`, Swagger en `/docs/`).
+El plan gratis duerme la app tras 15 minutos sin uso: la primera visita tarda cerca de un minuto en despertarla.
+
+## Abrir la base con un editor (DBeaver o pgAdmin)
+
+En local, la base escucha **solo en este computador** (`127.0.0.1:5432`), para poder mostrarla y editarla en la demo. Nadie más en la red puede conectarse.
+
+| Campo | Valor |
+|---|---|
+| Host | `localhost` |
+| Puerto | `5432` |
+| Base de datos | `geoexpo` |
+| Usuario | `geoexpo` |
+| Contraseña | `geoexpo-local` |
+
+En DBeaver: Nueva conexión → PostgreSQL → esos datos → Probar conexión (la primera vez ofrece descargar el driver). Las tablas están en `geoexpo → Schemas → public`; las funciones, procedimientos y vistas, en sus carpetas. Lo que se cambie a mano pasa por los mismos triggers: por ejemplo, insertar en `asignaciones` una pareja inválida es rechazado.
+
+La base de Render no acepta conexiones desde internet. Para abrirla desde un editor hay que agregar la IP propia en el panel de Render (Database → Networking → Access Control) y usar la «External Database URL» con SSL. **Esa IP nunca se escribe en el repositorio.**
+
 ## Arquitectura
 
 ![Arquitectura](docs/arquitectura.png)
 
-- **db** (`postgres:17-alpine`): modelo y lógica programable. No publica su puerto: solo la alcanza la app por la red interna, con el host `db`. Los datos viven en el volumen `pgdata`.
+- **db** (`postgres:17-alpine`): modelo y lógica programable. La app la alcanza por la red interna con el host `db`; su puerto solo se abre en `127.0.0.1` del propio PC, para el editor de la demo. Los datos viven en el volumen `pgdata`.
 - **app** (Node 22 + Express): la API REST en `/api`, Swagger en `/docs` y las tres apps React compiladas. Las fotos de los proyectos se guardan en el volumen `fotos`.
 - El navegador solo habla con la app (puerto 8080). Nunca toca la base de datos.
 
