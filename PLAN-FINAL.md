@@ -30,7 +30,6 @@ Equipo, por apellido: Valerie Angulo, Sahory Blanco, Sebastián Corbacho, Juan D
 | 8. Diapositivas | Listo: 13 diapositivas en pptx y PDF |
 
 ## Pendiente
-- [ ] Nombre del docente y userid de cada integrante en la portada (si el profesor lo pide).
 - [x] Diapositivas: docs/Presentacion_GeoExpo_BD.pptx (13, con notas del orador) y su PDF.
 - [x] Ensayo de la demo: herramientas/ensayo-demo.mjs, 8 pasos OK en local y en Render.
 - [ ] Repartir Persona 1 a 6 entre los integrantes y ensayar en voz alta con el guion en PDF.
