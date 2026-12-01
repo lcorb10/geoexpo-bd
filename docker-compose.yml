@@ -54,6 +54,20 @@ services:
       - fotos:/datos/fotos                       # fotos de los proyectos
     networks: [interna]
 
+  # Panel web para ver tablas y escribir SQL en la demo (Adminer). Solo en este PC: http://localhost:8081
+  # Sistema: PostgreSQL · Servidor: db · Usuario: geoexpo · Contraseña: geoexpo-local · Base: geoexpo
+  adminer:
+    image: adminer:4.8.1
+    container_name: geoexpo-adminer
+    restart: unless-stopped
+    depends_on: [db]
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+      ADMINER_DESIGN: pepa-linha
+    ports:
+      - "127.0.0.1:${PUERTO_ADMINER:-8081}:8080"
+    networks: [interna]
+
 networks:
   interna:
     driver: bridge

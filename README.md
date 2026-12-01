@@ -45,6 +45,20 @@ Para cambiar contraseñas, puerto o secreto del JWT, copie `.env.example` como `
 Publicado en Render: **https://geoexpo-bd.onrender.com** (sitio en `/`, jurado en `/jurado/`, comité en `/comite/`, Swagger en `/docs/`).
 El plan gratis duerme la app tras 15 minutos sin uso: la primera visita tarda cerca de un minuto en despertarla.
 
+## Panel web para la base (Adminer)
+
+`docker compose up -d` también levanta **Adminer**, un panel en el navegador para ver tablas, datos y correr SQL, **solo en este PC**: http://localhost:8081
+
+| Campo | Valor |
+|---|---|
+| Motor | PostgreSQL |
+| Servidor | `db` |
+| Usuario | `geoexpo` |
+| Contraseña | `geoexpo-local` |
+| Base de datos | `geoexpo` |
+
+En «Comando SQL» se escriben consultas. PostgreSQL no tiene `SHOW TABLES` (es de MySQL): las equivalentes y otras consultas útiles para la demo están en [`docs/consultas_demo.sql`](docs/consultas_demo.sql).
+
 ## Abrir la base con un editor (DBeaver o pgAdmin)
 
 En local, la base escucha **solo en este computador** (`127.0.0.1:5432`), para poder mostrarla y editarla en la demo. Nadie más en la red puede conectarse.
