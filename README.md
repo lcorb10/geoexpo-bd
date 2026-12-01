@@ -93,7 +93,7 @@ Recorre los pasos de la demo (login, CRUD, trigger que rechaza, rollback del rep
 
 ## Desplegar en Render
 
-El servicio quedó sin el webhook de GitHub, así que un push no despliega solo. Para publicar el último commit: `render deploys create srv-dc78uhbrjlhs7398sg00 --wait`. (O conectar GitHub en el panel: servicio → Settings → Build & Deploy.)
+Cada push a `main` despliega solo: la app de Render en GitHub tiene acceso únicamente a este repositorio. Para forzar un despliegue a mano: `render deploys create srv-dc78uhbrjlhs7398sg00 --wait`.
 
 ## Arquitectura
 
