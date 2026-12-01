@@ -161,17 +161,10 @@ select x.mesa, x.titulo, x.nrc,
 -- El proyecto no confirmado está oculto del sitio público
 update proyectos set publicado = false where estado = 'no confirmado';
 
--- Integrantes: de 2 a 4 por proyecto, con nombres inventados a partir de dos listas
+-- Integrantes: de 2 a 4 por proyecto. A propósito NO parecen nombres de personas («Estudiante 5-1» = mesa 5,
+-- integrante 1), para que el sitio público nunca muestre algo que pueda confundirse con un estudiante real.
 insert into integrantes (proyecto_id, nombre, orden)
-select p.id,
-       (array['Alejandro','Valentina','Santiago','Mariana','Sebastián','Daniela','Mateo','Gabriela','Samuel','Laura',
-              'Nicolás','Sofía','Tomás','Paula','Emilio','Juliana','Andrés','Melissa','Felipe','Carolina',
-              'Jerónimo','Lucía','Martín','Antonella','David','Isabella','Simón','Manuela','Esteban','Ximena'])[1 + (p.id * 7 + k * 13) % 30]
-       || ' ' ||
-       (array['Acosta','Barrios','Castro','De la Hoz','Escobar','Fontalvo','Guerrero','Herrera','Iriarte','Jiménez',
-              'Lozano','Manjarrés','Navarro','Ochoa','Polo','Quiroz','Rada','Silvera','Torres','Urueta',
-              'Vásquez','Wilches','Yepes','Zapata','Bolaño','Charris','Donado','Estrada','Fuentes','Gutiérrez'])[1 + (p.id * 11 + k * 17) % 30],
-       k
+select p.id, 'Estudiante ' || p.mesa || '-' || k, k
   from proyectos p
   cross join generate_series(1, 4) k
  where k <= 2 + p.id % 3
