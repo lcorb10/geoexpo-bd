@@ -151,6 +151,7 @@ texto(s, [
   { text: '$ docker compose ps', options: { color: COL.dorado, breakLine: true } },
   { text: 'geoexpo-app  Up (healthy)  0.0.0.0:8080->3000', options: { color: COL.crema, breakLine: true } },
   { text: 'geoexpo-db   Up (healthy)  127.0.0.1:5432->5432', options: { color: COL.crema, breakLine: true } },
+  { text: 'geoexpo-adminer  Up        127.0.0.1:8081->8080', options: { color: COL.crema, breakLine: true } },
   { text: ' ', options: { breakLine: true } },
   { text: '$ docker volume ls', options: { color: COL.dorado, breakLine: true } },
   { text: 'geoexpo-bd_pgdata', options: { color: COL.crema, breakLine: true } },
@@ -159,13 +160,13 @@ texto(s, [
 const docker = [
   ['Red interna', 'la app usa db como nombre de host y Docker lo resuelve'],
   ['Datos persistentes', 'pgdata guarda la base y fotos las imágenes; sobreviven a docker compose down'],
-  ['La misma imagen en la nube', 'Render corre el mismo Dockerfile con un PostgreSQL administrado'],
+  ['Adminer para administrar', 'un tercer contenedor con un panel SQL que solo abre en el propio PC'],
 ]
 docker.forEach(([t, d], i) => {
   texto(s, t, { x: 6.1, y: 1.3 + i * 1.22, w: 3.4, h: 0.4, fontFace: 'Cambria', fontSize: 15, bold: true, color: COL.vino })
   texto(s, d, { x: 6.1, y: 1.68 + i * 1.22, w: 3.4, h: 0.75, fontSize: 12.5, color: COL.tinta })
 })
-s.addNotes('Persona 3. Los datos quedan en el volumen pgdata y las fotos en otro volumen. Si apagamos y volvemos a crear los contenedores, los datos siguen ahí. La base solo escucha en 127.0.0.1 del propio PC para abrirla con un editor en la demo. Lo publicamos en Render con la misma imagen y su base solo acepta al computador de la demo.')
+s.addNotes('Persona 3. Los datos quedan en el volumen pgdata y las fotos en otro volumen. Si apagamos y volvemos a crear los contenedores, los datos siguen ahí. El tercer contenedor es Adminer, un panel de administración que solo escucha en este PC; el cliente web sigue pasando únicamente por la API. Además lo publicamos en Render con la misma imagen.')
 
 // ── 8. Lógica en la base ─────────────────────────────────────────────────
 pres.addSection({ title: 'Lógica en la base' })
@@ -185,7 +186,7 @@ logica.forEach(([n, t, d], i) => {
 })
 texto(s, 'Ninguna aplicación puede saltarse estas reglas: ni la API, ni el navegador, ni alguien con Postman.',
   { x: 0.5, y: 4.45, w: 9, h: 0.4, fontSize: 14, italic: true, color: COL.vino })
-s.addNotes('Persona 4. Trece funciones, como enviar evaluación, que revisa que el proyecto esté asignado y que vengan las cuatro notas. Cuatro procedimientos con transacciones, cuatro vistas, la vista resultados combina varias tablas, y seis tipos de triggers. Mostrar en DBeaver o psql la función, el ranking, es_propio y los triggers de asignaciones.')
+s.addNotes('Persona 4. Trece funciones, como enviar evaluación, que revisa que el proyecto esté asignado y que vengan las cuatro notas. Cuatro procedimientos con transacciones, cuatro vistas, la vista resultados combina varias tablas, y seis tipos de triggers. Pasar a Adminer en localhost:8081 y correr de docs/consultas_demo.sql la lista de funciones, el ranking, es_propio, los triggers y el insert que el trigger rechaza.')
 
 // ── 9. Reglas en acción ──────────────────────────────────────────────────
 s = nueva('CONTENIDO', 'Lógica en la base')
@@ -221,13 +222,13 @@ const demo = [
   'Asignar a un profesor su propio estudiante: 422',
   'Reparto con una pareja inválida: no cambia nada',
   'Elena califica desde el celular',
-  'La nota aparece en DBeaver y en la auditoría',
+  'La nota aparece en Adminer, en la auditoría',
   'Calcular top 3 en el panel',
 ]
 s.addText(demo.map((t, i) => ({ text: t, options: { bullet: { type: 'number' }, breakLine: i < demo.length - 1 } })),
   { isTextBox: true, x: 6.0, y: 1.25, w: 3.5, h: 3.3, fontFace: 'Calibri', fontSize: 13, color: COL.tinta, paraSpaceAfter: 6, valign: 'top', margin: 0 })
-texto(s, 'geoexpo-bd.onrender.com/docs', { x: 6.0, y: 4.6, w: 3.5, h: 0.3, fontSize: 12, bold: true, color: COL.vinoM })
-s.addNotes('Persona 5 habla y Persona 6 maneja el teclado. Seguir los siete pasos del guion. Plan B si algo falla: node herramientas/ensayo-demo.mjs https://geoexpo-bd.onrender.com')
+texto(s, 'localhost:8080/docs y localhost:8081', { x: 6.0, y: 4.6, w: 3.5, h: 0.3, fontSize: 12, bold: true, color: COL.vinoM })
+s.addNotes('Persona 5 habla y Persona 6 maneja el teclado, en el PC de la casa por Chrome Remote Desktop. Seguir los siete pasos del guion. En el paso 6, en Adminer: select * from auditoria order by id desc limit 5. Plan B si algo falla: node herramientas/ensayo-demo.mjs, o la misma demo en geoexpo-bd.onrender.com sin Adminer.')
 
 // ── 11. Conclusiones ─────────────────────────────────────────────────────
 pres.addSection({ title: 'Cierre' })

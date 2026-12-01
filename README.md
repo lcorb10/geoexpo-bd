@@ -101,6 +101,7 @@ El servicio quedó sin el webhook de GitHub, así que un push no despliega solo.
 
 - **db** (`postgres:17-alpine`): modelo y lógica programable. La app la alcanza por la red interna con el host `db`; su puerto solo se abre en `127.0.0.1` del propio PC, para el editor de la demo. Los datos viven en el volumen `pgdata`.
 - **app** (Node 22 + Express): la API REST en `/api`, Swagger en `/docs` y las tres apps React compiladas. Las fotos de los proyectos se guardan en el volumen `fotos`.
+- **adminer** (`adminer:4.8.1`): panel web de administración en http://localhost:8081, solo para este PC. Se usa en la demo para ver tablas y correr SQL.
 - El navegador solo habla con la app (puerto 8080). Nunca toca la base de datos.
 
 ## Estructura
@@ -129,7 +130,8 @@ geoexpo-bd/
     ├── diagrama_er.png       # modelo entidad-relación (generado desde la base: generar_er.py → Graphviz)
     ├── arquitectura.png
     ├── diccionario_datos.md
-    ├── guion_demo.md         # pasos de la demostración en vivo
+    ├── guion_demo.md         # pasos de la demostración en vivo (en local, por Chrome Remote Desktop)
+    ├── consultas_demo.sql    # consultas para Adminer: equivalentes de SHOW TABLES, triggers, reglas
     ├── Guion_Sustentacion_GeoExpo_BD.pdf   # qué dice cada persona (Persona 1 a 6) y qué se muestra
     ├── Presentacion_GeoExpo_BD.pptx        # diapositivas editables (y su PDF); notas del orador por diapositiva
     ├── presentacion/         # generador de las diapositivas y sus capturas

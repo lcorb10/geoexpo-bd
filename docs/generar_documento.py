@@ -235,13 +235,14 @@ tabla(['Tabla', 'Columnas', 'Descripción'], filas, [3.4, 8.4, 5.2], tam=8)
 
 # ── 4. Arquitectura ───────────────────────────────────────────────────────
 doc.add_heading('4.  Arquitectura', 1)
-figura(RAIZ / 'docs' / 'arquitectura.png', 15.5, 'Figura 2. Contenedores orquestados con docker-compose.')
+figura(RAIZ / 'docs' / 'arquitectura.png', 15.5, 'Figura 2. Contenedores orquestados con docker-compose: app, db y adminer.')
 vineta('**Contenedor db** (`postgres:17-alpine`): contiene el modelo y la lógica programable. Los scripts `sql/01` a `06` '
        '(esquema, funciones, procedimientos, vistas, triggers y seed) se cargan solos en el primer arranque. Los datos '
-       'viven en el volumen `pgdata`, así que sobreviven a `docker compose down`. **No publica su puerto.**')
+       'viven en el volumen `pgdata`, así que sobreviven a `docker compose down`. Su puerto solo se abre en `127.0.0.1` del propio PC.')
 vineta('**Contenedor app** (Node 22 + Express): expone la API REST en `/api`, su documentación Swagger en `/docs` y '
        'las tres apps React compiladas (sitio público, jurado y comité). Se conecta a la base con el host `db` por la '
        'red interna `interna`. Las fotos de los proyectos se guardan en el volumen `fotos`.')
+vineta('**Contenedor adminer** (`adminer:4.8.1`): panel web de administración para ver tablas y correr SQL. Solo escucha en `127.0.0.1` del propio computador, así que no es una puerta para el cliente, y lo que se hace en él también pasa por los triggers.')
 vineta('El cliente solo habla con la app por el puerto 8080; nunca accede a la base. El comité se autentica con '
        'contraseña (bcrypt en la base) y recibe un JWT; el jurado usa nombre + PIN y un token de sesión que valida la '
        'propia base. La API hace CRUD completo de proyectos, evaluadores, zonas, asignaturas, cursos, asignaciones y premios.')

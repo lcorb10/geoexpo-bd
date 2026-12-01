@@ -12,6 +12,8 @@ flowchart LR
         W["Swagger UI / Postman<br/>/docs"]
     end
 
+    ADMINPC["Administrador<br/>en este PC"]
+
     subgraph DOCKER["docker-compose"]
         subgraph APP["Contenedor app"]
             API["Node 22 + Express<br/>API REST /api · CRUD"]
@@ -20,6 +22,7 @@ flowchart LR
         subgraph DB["Contenedor db"]
             LOG["PostgreSQL 17<br/>22 tablas · 13 funciones<br/>4 procedimientos<br/>4 vistas · 6 triggers"]
         end
+        ADM["Contenedor adminer<br/>panel SQL de administración"]
         VF[("Volumen fotos<br/>/datos/fotos")]
         VP[("Volumen pgdata<br/>/var/lib/postgresql/data")]
         INIT["./sql/01…06<br/>scripts de inicialización"]
@@ -30,6 +33,8 @@ flowchart LR
     C -- "HTTP :8080" --> APP
     W -- "HTTP :8080" --> APP
     API -- "SQL · red interna<br/>host db:5432" --> DB
+    ADMINPC -. "solo 127.0.0.1:8081" .-> ADM
+    ADM -- "SQL · host db" --> DB
     APP --- VF
     DB --- VP
     INIT -. "primer arranque" .-> DB

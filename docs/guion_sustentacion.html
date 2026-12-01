@@ -39,8 +39,8 @@
     <tr><td>1. Problema y alcance</td><td>Persona 1</td><td>2 min</td><td>1 a 3</td></tr>
     <tr><td>2. Modelo de datos</td><td>Persona 2</td><td>3 min</td><td>4 y 5</td></tr>
     <tr><td>3. Arquitectura y contenedores</td><td>Persona 3</td><td>3 min</td><td>6 y 7</td></tr>
-    <tr><td>4. Funciones, procedimientos, vistas y triggers</td><td>Persona 4</td><td>4 min</td><td>8 y 9, luego DBeaver</td></tr>
-    <tr><td>5. Demo en vivo de la API</td><td>Persona 5 habla, Persona 6 maneja el teclado</td><td>4 min</td><td>10, luego la app en vivo</td></tr>
+    <tr><td>4. Funciones, procedimientos, vistas y triggers</td><td>Persona 4</td><td>4 min</td><td>8 y 9, luego Adminer</td></tr>
+    <tr><td>5. Demo en vivo de la API</td><td>Persona 5 habla, Persona 6 maneja el teclado</td><td>4 min</td><td>10, luego la app y Adminer en vivo</td></tr>
     <tr><td>6. Conclusiones y lecciones</td><td>Persona 6</td><td>2 min</td><td>11 y 12</td></tr>
   </tbody>
 </table>
@@ -48,11 +48,11 @@
 <h3>Antes de entrar, 10 minutos antes</h3>
 <div class="accion">
   <ol>
-    <li>Entrar al PC por Chrome Remote Desktop y abrir <code>https://geoexpo-bd.onrender.com</code> para despertar la app. Tarda cerca de un minuto.</li>
-    <li>Dejar abiertas cuatro pestañas. Swagger en <code>/docs</code>, el panel en <code>/comite/</code> con la sesión iniciada, el jurado en <code>/jurado/</code> en modo celular con F12, y el sitio.</li>
-    <li>Abrir DBeaver con la conexión GeoExpo BD Render y dejar a la vista la tabla <code>proyectos</code>.</li>
-    <li>Tener abiertos <code>docs/diagrama_er.png</code> y <code>docs/arquitectura.png</code>.</li>
-    <li>Si algo no responde, correr <code>node herramientas/ensayo-demo.mjs https://geoexpo-bd.onrender.com</code>. Si todo sale OK, la demo está lista.</li>
+    <li>Desde el computador del salón, entrar al PC de la casa por Chrome Remote Desktop. Toda la demo corre en ese PC.</li>
+    <li>En una terminal, dentro de la carpeta del proyecto, correr <code>docker compose down -v</code> y luego <code>docker compose up -d</code>. Así la base arranca limpia con los datos de prueba. Esperar a que <code>docker compose ps</code> muestre los tres contenedores arriba.</li>
+    <li>Correr <code>node herramientas/ensayo-demo.mjs</code>. Si los ocho pasos dicen OK, la demo está lista. Como el ensayo cambia algunos datos, volver a correr <code>docker compose down -v</code> y <code>docker compose up -d</code>.</li>
+    <li>Dejar abiertas en Chrome cinco pestañas. La presentación, Swagger en <code>localhost:8080/docs</code>, el panel en <code>localhost:8080/comite/</code> con la sesión iniciada, el jurado en <code>localhost:8080/jurado/</code> en modo celular con F12, y Adminer en <code>localhost:8081</code> con la sesión iniciada.</li>
+    <li>En Adminer, en Comando SQL, tener a mano <code>docs/consultas_demo.sql</code> para copiar las consultas.</li>
   </ol>
 </div>
 
@@ -83,35 +83,36 @@
 
 <h2>Momento 3 · Arquitectura y contenedores</h2>
 <p class="meta">Persona 3 · 3 minutos · diapositivas 6 y 7</p>
-<div class="accion"><b>En pantalla</b> diapositiva 6 con la arquitectura y la 7 al hablar de volúmenes y Render. Si sobra tiempo, mostrar <code>docker-compose.yml</code>.</div>
+<div class="accion"><b>En pantalla</b> diapositiva 6 con la arquitectura y la 7 al hablar de volúmenes. Si sobra tiempo, mostrar <code>docker-compose.yml</code> y correr <code>docker compose ps</code> en la terminal.</div>
 <div class="dice">
   <span class="quien">Persona 3 dice</span>
   <p>La arquitectura sigue la que pide el enunciado. Hay dos contenedores orquestados con docker compose y unidos por una red interna de Docker.</p>
   <p>El primero es el contenedor de la base de datos, con PostgreSQL diecisiete. Ahí vive el modelo y toda la lógica programable. La primera vez que arranca carga solo los seis scripts de la carpeta sql, que son el esquema, las funciones, los procedimientos, las vistas, los triggers y los datos de prueba.</p>
   <p>El segundo es el contenedor de la aplicación, con Node y Express. Expone la API REST, la documentación en Swagger y además sirve las tres aplicaciones web, que son el sitio público, la app del jurado y el panel del comité.</p>
   <p>Lo importante es cómo se comunican. El navegador solo habla con la aplicación por el puerto ocho mil ochenta y nunca toca la base. La aplicación llega a la base usando el nombre del servicio, que es db, porque Docker resuelve ese nombre dentro de la red interna.</p>
+  <p>Hay un tercer contenedor que se llama adminer. Es un panel de administración para ver la base y escribir SQL, como lo haría un administrador. Solo escucha en este mismo computador, así que nadie de afuera puede entrar por ahí, y el cliente web sigue pasando únicamente por la API.</p>
   <p>Los datos quedan en un volumen persistente que se llama pgdata, y las fotos de los proyectos en otro volumen. Si apagamos y volvemos a crear los contenedores, los datos siguen ahí. Eso lo probamos.</p>
-  <p>Además lo publicamos en Render con la misma imagen de Docker. La base en la nube no acepta conexiones desde internet, salvo desde el computador de la demo.</p>
+  <p>Además lo publicamos en Render con la misma imagen de Docker, para que cualquiera pueda abrirlo desde internet.</p>
   <p>Persona 4 les va a mostrar la lógica que vive dentro de la base.</p>
 </div>
 
 <h2>Momento 4 · Funciones, procedimientos, vistas y triggers</h2>
 <p class="meta">Persona 4 · 4 minutos · diapositivas 8 y 9</p>
-<div class="accion"><b>En pantalla</b> diapositiva 8 con los cuatro números y la 9 con el reparto que falla. Después DBeaver o psql, en este orden
+<div class="accion"><b>En pantalla</b> diapositiva 8 con los cuatro números y la 9 con el reparto que falla. Después Adminer en <code>localhost:8081</code>, en Comando SQL, con las consultas de <code>docs/consultas_demo.sql</code> en este orden
   <ol>
-    <li>La función <code>enviar_evaluacion</code> en la carpeta Functions.</li>
+    <li>La consulta de funciones y procedimientos, que lista los 13 y los 4.</li>
     <li><code>select * from ranking_general limit 5;</code></li>
     <li><code>select es_propio(1, 1);</code> que devuelve true.</li>
-    <li>Los triggers de la tabla <code>asignaciones</code>.</li>
+    <li>La consulta de triggers, y después <code>insert into asignaciones (proyecto_id, evaluador_id) values (1, 1);</code> que sale en rojo con el error del trigger.</li>
   </ol>
 </div>
 <div class="dice">
   <span class="quien">Persona 4 dice</span>
   <p>La decisión más importante del proyecto fue poner las reglas del negocio dentro de la base de datos. Así ninguna aplicación se las puede saltar, ni la API, ni el navegador, ni alguien que llame directo con Postman.</p>
-  <p>Tenemos trece funciones. Les muestro enviar evaluación, que es la que usa el jurado. Recibe el token de la sesión, revisa que el proyecto sí le fue asignado a ese profesor y que vengan las cuatro notas entre uno y cinco. Si algo no cumple, la base rechaza la evaluación completa.</p>
+  <p>Esto que ven es Adminer conectado a la base. Tenemos trece funciones y cuatro procedimientos, aquí está la lista. Les cuento enviar evaluación, que es la que usa el jurado. Recibe el token de la sesión, revisa que el proyecto sí le fue asignado a ese profesor y que vengan las cuatro notas entre uno y cinco. Si algo no cumple, la base rechaza la evaluación completa.</p>
   <p>Tenemos cuatro procedimientos almacenados y todos manejan transacciones. El más importante es guardar reparto. Antes el reparto se guardaba con muchas llamadas desde el navegador y si una fallaba a la mitad quedaba incompleto. Ahora el procedimiento borra las asignaciones que no tienen nota e inserta las nuevas en una sola transacción. Si una sola pareja incumple una regla, no se guarda nada. Los otros tres son finalizar resultados, que elige a los tres ganadores, guardar proyecto, que guarda el proyecto con sus integrantes y profesores juntos, y guardar rúbrica.</p>
   <p>Tenemos cuatro vistas. Esta es ranking general, que ordena los proyectos elegibles por promedio con sus desempates. La vista resultados combina proyectos, asignaturas, integrantes, profesores y evaluaciones en una sola consulta.</p>
-  <p>Y tenemos seis tipos de triggers. Les muestro el de validación de asignaciones. Antes de insertar revisa que el proyecto no sea de un colegio invitado, que tenga mesa, que el profesor esté activo y no se pase de su cupo, y sobre todo que no sea su propio estudiante. Para eso usa la función es propio. Si la llamo con el proyecto uno y la profesora uno, devuelve verdadero porque ella dicta el curso de ese proyecto.</p>
+  <p>Y tenemos seis tipos de triggers. Les muestro el de validación de asignaciones. Antes de insertar revisa que el proyecto no sea de un colegio invitado, que tenga mesa, que el profesor esté activo y no se pase de su cupo, y sobre todo que no sea su propio estudiante. Para eso usa la función es propio. Si la llamo con el proyecto uno y la profesora uno, devuelve verdadero porque ella dicta el curso de ese proyecto. Y si intento meter esa asignación a mano, directo en la base, el trigger la rechaza. Ni siquiera el administrador se la puede saltar.</p>
   <p>Los otros triggers hacen la auditoría de cada cambio, recalculan el porcentaje cuando llegan notas, actualizan las fechas, completan la asignatura según el NRC y cierran las sesiones cuando cambia un PIN.</p>
   <p>Ahora Persona 5 les muestra todo esto funcionando en vivo.</p>
 </div>
@@ -141,14 +142,14 @@
 </div>
 <div class="accion"><b>Paso 5</b> En la pestaña del jurado elegir Elena Márquez Torres, PIN <code>1234</code>, calificar un proyecto pendiente y enviar.</div>
 <div class="dice">
-  <p>Y aquí está esa misma evaluación vista directo en la base. En DBeaver refrescamos y aparece la nota con su porcentaje. En la tabla de auditoría queda quién la hizo, con el valor de antes y el de después.</p>
+  <p>Y aquí está esa misma evaluación vista directo en la base. En Adminer consultamos la auditoría y aparece la nota con su porcentaje, quién la hizo y el valor de antes y el de después.</p>
 </div>
-<div class="accion"><b>Paso 6</b> En DBeaver abrir <code>evaluaciones</code> y <code>auditoria</code> y refrescar con F5. Como respaldo, <code>GET /api/auditoria?tabla=evaluaciones&amp;limite=3</code></div>
+<div class="accion"><b>Paso 6</b> En Adminer correr <code>select * from auditoria order by id desc limit 5;</code> Como respaldo, <code>GET /api/auditoria?tabla=evaluaciones&amp;limite=3</code> en Swagger.</div>
 <div class="dice">
   <p>Para terminar, en el panel del comité calculamos a los ganadores. Este botón llama al procedimiento finalizar resultados, que toma los tres mejores promedios de toda la feria.</p>
 </div>
 <div class="accion"><b>Paso 7</b> En el panel ir a Resultados y pulsar Calcular top 3. Cerrar mostrando el sitio público.</div>
-<div class="accion"><b>Si algo falla en vivo</b> correr <code>node herramientas/ensayo-demo.mjs https://geoexpo-bd.onrender.com</code> en la terminal. Hace todos los pasos y muestra OK en cada uno.</div>
+<div class="accion"><b>Si algo falla en vivo</b> correr <code>node herramientas/ensayo-demo.mjs</code> en la terminal. Hace todos los pasos y muestra OK en cada uno. Si el PC de la casa no responde, la misma demo funciona en <code>https://geoexpo-bd.onrender.com</code>, sin Adminer.</div>
 
 <h2>Momento 6 · Conclusiones y lecciones aprendidas</h2>
 <p class="meta">Persona 6 · 2 minutos · diapositivas 11 y 12</p>
@@ -173,7 +174,8 @@
     <tr><td>¿Diferencia entre función y procedimiento aquí?</td><td>Persona 4</td><td>La función devuelve un valor dentro de la transacción de quien la llama. El procedimiento hace commit por dentro y se llama con call.</td></tr>
     <tr><td>¿Qué pasa si el reparto falla a la mitad?</td><td>Persona 4</td><td>Nada queda a medias, la transacción revierte todo.</td></tr>
     <tr><td>¿Por qué el trigger del porcentaje es por sentencia?</td><td>Persona 4</td><td>Una evaluación trae cuatro notas. Así recalcula una vez y no cuatro.</td></tr>
-    <tr><td>¿El cliente puede tocar la base?</td><td>Persona 5</td><td>No. Solo la app la alcanza, y la de la nube solo acepta al PC de la demo.</td></tr>
+    <tr><td>¿El cliente puede tocar la base?</td><td>Persona 5</td><td>No. Solo la app la alcanza por la red interna. La de la nube no acepta conexiones de internet.</td></tr>
+    <tr><td>¿Adminer no rompe esa regla?</td><td>Persona 3</td><td>No. Es una herramienta de administración como psql, solo escucha en el propio PC y ni siquiera ella se salta los triggers.</td></tr>
     <tr><td>¿Cómo evitan la inyección SQL?</td><td>Persona 5</td><td>Todas las consultas van con parámetros.</td></tr>
     <tr><td>¿Por qué no usaron NoSQL?</td><td>Persona 6</td><td>Era opcional y los datos son muy relacionales. La auditoría usa JSONB de PostgreSQL.</td></tr>
   </tbody>
