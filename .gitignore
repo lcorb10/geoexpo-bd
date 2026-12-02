@@ -18,3 +18,12 @@ __pycache__/
 
 # Contexto local con detalles privados
 CONTEXTO.local.md
+
+# Material de preparación de la sustentación: se queda en local, no es parte del entregable
+docs/Guion_Sustentacion_GeoExpo_BD.pdf
+docs/guion_sustentacion.html
+docs/guion_demo.md
+docs/presentacion/
+docs/generar_*.py
+PLAN-FINAL.md
+herramientas/
